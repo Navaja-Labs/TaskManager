@@ -1,51 +1,121 @@
 # Guía de desarrollo
 
 ## Estado actual
-El repositorio está en fase de documentación y diseño. **Todavía no existe un proyecto Cargo ni código ejecutable**, por lo que no hay comandos válidos para compilar, ejecutar o probar la aplicación.
 
-## Entorno previsto
-Se utilizarán Rust y Cargo. Cuando se incorpore la primera implementación, esta guía documentará la versión mínima de Rust, sistemas y arquitecturas objetivo, dependencias del sistema, bibliotecas utilizadas e instrucciones reproducibles de compilación y ejecución.
+El repositorio ya contiene un proyecto Cargo funcional a nivel de estructura, un núcleo inicial de consulta de procesos y una herramienta temporal de terminal. La interfaz gráfica todavía no existe.
 
-No instales dependencias basándote en propuestas: espera a que se publique la configuración real del proyecto.
+## Requisitos
 
-## Verificaciones previstas
-Cuando exista un proyecto Cargo se evaluará incorporar:
+- Rust y Cargo compatibles con Rust 2021.
+- Acceso a internet durante la primera compilación para descargar las dependencias de Cargo.
 
-| Comando | Propósito |
-|---|---|
-| cargo fmt --check | Comprobar formato |
-| cargo clippy --all-targets --all-features -- -D warnings | Detectar problemas y advertencias |
-| cargo test | Ejecutar pruebas automatizadas |
-| cargo build --release | Comprobar compilación optimizada |
+La versión mínima declarada del lenguaje es Rust 1.75. La dependencia de consulta de procesos actual es sysinfo 0.33.
 
-Estos comandos son propuestas y todavía no pueden ejecutarse en este repositorio.
+## Comandos
+
+Desde la raíz del repositorio:
+
+```bash
+cargo check
+cargo test
+cargo run
+```
+
+- `cargo check`: comprueba tipos y dependencias sin generar el ejecutable final.
+- `cargo test`: ejecuta las pruebas automatizadas.
+- `cargo run`: muestra hasta 30 procesos en la terminal; es una herramienta temporal de desarrollo.
+
+Verificaciones adicionales:
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build --release
+```
+
+## Organización del código
+
+```text
+src/
+├── main.rs                 # Entrada temporal por terminal
+├── lib.rs                  # Biblioteca principal
+└── process/
+    ├── mod.rs              # API pública del módulo
+    ├── model.rs            # Modelo normalizado de proceso
+    ├── manager.rs          # Consulta del sistema mediante sysinfo
+    └── sorting.rs          # Búsqueda, filtros y ordenamiento
+
+tests/
+└── process_tests.rs        # Pruebas de búsqueda y ordenamiento
+```
+
+El núcleo no depende de una biblioteca gráfica. Esta separación permitirá incorporar una interfaz sin acoplar la lógica de procesos a sus componentes visuales.
+
+## Criterios de implementación
+
+- Mantener los modelos independientes de la interfaz y, cuando sea posible, del sistema operativo.
+- Representar explícitamente los datos que no estén disponibles.
+- Documentar unidades y significado de las métricas.
+- Evitar actualizaciones demasiado frecuentes.
+- No finalizar procesos reales arbitrarios durante las pruebas.
+- Separar las consultas de las acciones que modifican procesos.
+- Actualizar la documentación en español e inglés cuando cambie el comportamiento.
 
 ## Estrategia de pruebas
-- Probar filtros y ordenamiento sin depender de la interfaz.
-- Probar métricas ausentes, permisos restringidos y errores del sistema.
-- Simular procesos que desaparecen entre la consulta y una acción.
-- Mantener separadas las pruebas específicas de cada sistema operativo.
-- No finalizar procesos reales arbitrarios durante las pruebas.
-- Verificar que las acciones de gestión requieren una solicitud explícita.
 
-## Criterios para revisar cambios
-Un cambio debe cumplir su objetivo, incluir pruebas cuando sean aplicables, gestionar errores y casos límite, actualizar la documentación en español e inglés, evitar dependencias innecesarias y explicar las verificaciones que no pudieron ejecutarse.
+La primera suite cubre búsqueda por nombre sin distinguir mayúsculas, búsqueda por PID, consulta vacía, ordenamiento por nombre y memoria, y métricas de CPU ausentes.
+
+Todavía faltan pruebas de integración por sistema operativo, manejo de permisos, procesos que desaparecen durante una operación y mediciones de rendimiento. No se debe afirmar compatibilidad multiplataforma completa hasta ejecutar esas pruebas.
+
+## Revisión de cambios
+
+Cada cambio debe cumplir su objetivo, incluir pruebas cuando sean aplicables, gestionar errores y casos límite, evitar dependencias innecesarias y explicar qué verificaciones se ejecutaron realmente.
 
 ---
 
 # Development Guide
 
 ## Current status
-This repository is in its planning and documentation phase. **There is no Cargo project or executable source code yet**, so valid build, run, and test commands are not available.
 
-## Planned environment
-Rust and Cargo are planned. When the first implementation is added, this guide will document the minimum Rust version, target systems and architectures, system dependencies, libraries, and reproducible build/run instructions. Do not install dependencies based on proposals; wait until the actual project configuration is published.
+The repository now contains a Cargo project, an initial process-inspection core, and a temporary terminal tool. The graphical interface has not been implemented.
 
-## Proposed checks
-Once a Cargo project exists, the project will consider formatting, linting, tests, and release-build checks using cargo fmt, cargo clippy, cargo test, and cargo build --release. These are proposals and cannot yet be run here.
+## Requirements
+
+- Rust and Cargo with Rust 2021 support.
+- Internet access during the first build to download Cargo dependencies.
+
+The declared minimum Rust version is 1.75. The current process-inspection dependency is sysinfo 0.33.
+
+## Commands
+
+Run these from the repository root:
+
+```bash
+cargo check
+cargo test
+cargo run
+```
+
+The run command prints up to 30 processes in the terminal. It is a temporary development utility, not the final application interface.
+
+Additional checks:
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build --release
+```
+
+## Code layout
+
+The core process model, system sampler, and sorting utilities are kept separate from the entry point and any future GUI. This keeps core behavior testable without a graphical environment.
 
 ## Testing strategy
-Test filtering and sorting independently from the UI; missing metrics, restricted permissions, and system errors; processes disappearing between inspection and an action; and platform-specific behavior in isolated tests. Never terminate arbitrary real processes during tests. Verify that process-management actions require explicit user intent.
 
-## Change review criteria
-Changes should meet their stated goal, include applicable tests, handle errors and edge cases, update Spanish and English documentation, avoid unnecessary dependencies, and explain checks that could not be run.
+The initial test suite covers case-insensitive name search, PID search, empty queries, name and memory sorting, and missing CPU metrics.
+
+Platform integration, permission handling, disappearing processes, and performance measurements remain outstanding. Do not claim full cross-platform support until those checks have actually run.
+
+## Change review
+
+Changes should meet their stated goal, include applicable tests, handle errors and edge cases, avoid unnecessary dependencies, and state which checks were actually run.
