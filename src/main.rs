@@ -1,10 +1,16 @@
-use navaja_task_manager::process::{ProcessManager, SortDirection, SortKey};
+use navaja_task_manager::process::{
+    sort_processes, ProcessManager, SortDirection, SortKey,
+};
 
 fn main() {
     let mut manager = ProcessManager::new();
     let mut processes = manager.refresh();
 
-    processes.sort_by(SortKey::Cpu, SortDirection::Descending);
+    sort_processes(
+        &mut processes,
+        SortKey::Cpu,
+        SortDirection::Descending,
+    );
 
     println!("{:<8} {:>8} {:>12}  {}", "PID", "CPU %", "MEMORY", "PROCESS");
     for process in processes.iter().take(30) {
