@@ -1,37 +1,118 @@
-# Roadmap / Hoja de ruta
+# Hoja de ruta
 
-This roadmap lists goals, not implemented features. / Esta hoja de ruta enumera objetivos, no funciones implementadas.
+Esta hoja de ruta describe objetivos, no funciones disponibles. Una casilla marcada representa trabajo completado; una casilla vacía representa trabajo pendiente.
 
-## Phase 0 — Foundation / Fase 0 — Fundamentos
-- [x] Repository and initial documentation / Repositorio y documentación inicial.
-- [x] Goals, scope, and safety principles / Objetivos, alcance y principios de seguridad.
-- [ ] Select GUI toolkit / Elegir biblioteca gráfica.
-- [ ] Define license and release policy / Definir licencia y política de lanzamientos.
+## Fase 0 — Fundamentos
+- [x] Crear el repositorio.
+- [x] Definir el objetivo y el alcance inicial.
+- [x] Documentar principios de seguridad y eficiencia.
+- [x] Añadir documentación y plantillas bilingües.
+- [ ] Elegir y justificar la biblioteca gráfica.
+- [ ] Seleccionar la licencia.
+- [ ] Definir política de versiones y lanzamientos.
 
-## Phase 1 — Linux prototype / Fase 1 — Prototipo Linux
-- [ ] Rust project and CI / Proyecto Rust y CI.
-- [ ] Basic application shell / Estructura básica de la aplicación.
-- [ ] Process list and metadata / Lista y metadatos de procesos.
-- [ ] CPU and memory metrics / Métricas de CPU y memoria.
-- [ ] Sorting and filtering / Ordenamiento y filtros.
-- [ ] Handle inaccessible or disappearing processes / Gestionar procesos inaccesibles o que desaparezcan.
+## Fase 1 — Base para Linux
+- [ ] Crear el proyecto Rust/Cargo.
+- [ ] Configurar formato, análisis estático y pruebas.
+- [ ] Configurar integración continua.
+- [ ] Crear la ventana y estructura básica de la interfaz.
+- [ ] Diseñar el modelo interno de procesos.
+- [ ] Obtener y mostrar PID, nombre y metadatos disponibles.
+- [ ] Gestionar procesos inaccesibles o que desaparezcan.
 
-## Phase 2 — Process actions / Fase 2 — Acciones
-- [ ] Explicit process termination controls / Controles explícitos para finalizar procesos.
-- [ ] Explain permission errors and results / Explicar errores de permisos y resultados.
-- [ ] Confirm disruptive actions / Confirmar acciones disruptivas.
-- [ ] Conservative refresh settings / Ajustes conservadores de actualización.
-- [ ] Keyboard navigation / Navegación por teclado.
+## Fase 2 — Lista y métricas
+- [ ] Mostrar CPU y memoria por proceso.
+- [ ] Diferenciar datos no disponibles de valores cero.
+- [ ] Añadir ordenamiento por nombre, CPU y memoria.
+- [ ] Añadir búsqueda y filtros.
+- [ ] Mantener la interfaz receptiva durante las consultas.
+- [ ] Medir consumo en reposo y bajo actividad.
 
-## Phase 3 — System overview / Fase 3 — Resumen
-- [ ] CPU and memory summary / Resumen de CPU y memoria.
-- [ ] Evaluate additional metrics / Evaluar métricas adicionales.
-- [ ] Measure idle and active resource use / Medir consumo en reposo y uso.
+## Fase 3 — Gestión de procesos
+- [ ] Permitir seleccionar procesos.
+- [ ] Implementar acciones de finalización compatibles con Linux.
+- [ ] Confirmar acciones disruptivas.
+- [ ] Mostrar resultados y errores de permisos.
+- [ ] Evitar actuar sobre procesos que hayan cambiado o desaparecido.
+- [ ] Garantizar que no existan finalizaciones automáticas.
 
-## Phase 4 — Portability / Fase 4 — Portabilidad
-- [ ] Evaluate Windows and macOS backends / Evaluar implementaciones para Windows y macOS.
-- [ ] Document platform differences / Documentar diferencias entre plataformas.
-- [ ] Packaging and release automation / Empaquetado y automatización de lanzamientos.
-- [ ] User and developer guides / Guías para usuarios y desarrolladores.
+## Fase 4 — Resumen y experiencia
+- [ ] Añadir resumen compacto de CPU y memoria.
+- [ ] Incorporar navegación por teclado.
+- [ ] Mejorar accesibilidad y mensajes de estado.
+- [ ] Añadir preferencias solo cuando exista una necesidad concreta.
+- [ ] Revisar RAM, CPU y frecuencia de actualización.
 
-**Principle / Principio:** Correctness, safety, and low resource use come before feature count and visual effects. / La corrección, la seguridad y el bajo consumo tienen prioridad sobre la cantidad de funciones y los efectos visuales.
+## Fase 5 — Portabilidad y distribución
+- [ ] Evaluar una implementación para Windows.
+- [ ] Evaluar una implementación para macOS.
+- [ ] Documentar diferencias entre plataformas.
+- [ ] Configurar compilaciones y pruebas por plataforma.
+- [ ] Preparar paquetes y lanzamientos.
+- [ ] Publicar guías para usuarios y desarrolladores.
+
+## Criterios para completar una fase
+
+No basta con que la interfaz funcione. También deben revisarse pruebas, manejo de errores, documentación, accesibilidad y consumo de recursos.
+
+**Prioridad general:** corrección, seguridad, bajo consumo y mantenibilidad antes que cantidad de funciones o efectos visuales.
+
+---
+
+# Roadmap
+
+This roadmap describes goals, not available features. A checked box represents completed work; an unchecked box represents pending work.
+
+## Phase 0 — Foundation
+- [x] Create the repository.
+- [x] Define the initial purpose and scope.
+- [x] Document security and efficiency principles.
+- [x] Add bilingual documentation and templates.
+- [ ] Select and justify the GUI toolkit.
+- [ ] Choose the license.
+- [ ] Define versioning and release policy.
+
+## Phase 1 — Linux foundation
+- [ ] Create the Rust/Cargo project.
+- [ ] Configure formatting, linting, and tests.
+- [ ] Configure continuous integration.
+- [ ] Create the window and basic UI.
+- [ ] Design the internal process model.
+- [ ] Retrieve and display PID, name, and available metadata.
+- [ ] Handle inaccessible or disappearing processes.
+
+## Phase 2 — Process list and metrics
+- [ ] Display per-process CPU and memory.
+- [ ] Distinguish unavailable data from zero.
+- [ ] Add sorting by name, CPU, and memory.
+- [ ] Add search and filtering.
+- [ ] Keep the UI responsive during system queries.
+- [ ] Measure idle and active resource use.
+
+## Phase 3 — Process management
+- [ ] Allow process selection.
+- [ ] Implement Linux-compatible termination actions.
+- [ ] Confirm disruptive actions.
+- [ ] Display results and permission errors.
+- [ ] Avoid acting on changed or vanished processes.
+- [ ] Ensure processes are never terminated automatically.
+
+## Phase 4 — Overview and experience
+- [ ] Add a compact CPU and memory overview.
+- [ ] Add keyboard navigation.
+- [ ] Improve accessibility and status messages.
+- [ ] Add preferences only when justified.
+- [ ] Review RAM, CPU, and refresh frequency.
+
+## Phase 5 — Portability and distribution
+- [ ] Evaluate Windows and macOS implementations.
+- [ ] Document platform differences.
+- [ ] Configure per-platform builds and tests.
+- [ ] Prepare packages and releases.
+- [ ] Publish user and developer guides.
+
+## Phase completion criteria
+
+A working UI alone is not enough. Tests, error handling, documentation, accessibility, and resource usage must also be reviewed.
+
+**Overall priority:** correctness, safety, low resource use, and maintainability before feature count or visual effects.
