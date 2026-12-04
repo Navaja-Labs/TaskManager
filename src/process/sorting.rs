@@ -17,7 +17,10 @@ pub enum SortDirection {
 }
 
 pub fn filter_processes<'a>(processes: &'a [ProcessInfo], query: &str) -> Vec<&'a ProcessInfo> {
-    processes.iter().filter(|process| process.matches_query(query)).collect()
+    processes
+        .iter()
+        .filter(|process| process.matches_query(query))
+        .collect()
 }
 
 pub fn sort_processes(processes: &mut [ProcessInfo], key: SortKey, direction: SortDirection) {
