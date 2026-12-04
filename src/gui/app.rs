@@ -65,7 +65,7 @@ impl Application for NavajaApp {
     }
 
     fn title(&self) -> String {
-        String::from("Navaja Administrador de tareas")
+        String::from("Navaja | Administrador de tareas")
     }
 
     fn theme(&self) -> Theme {
@@ -127,7 +127,7 @@ impl Application for NavajaApp {
             ]
             .spacing(3),
             iced::widget::Space::with_width(Length::Fill),
-            button(text("↻  Refresh").size(13))
+            button(text("↻  Actualizar").size(13))
                 .padding([10, 16])
                 .on_press(Message::Refresh),
         ]
