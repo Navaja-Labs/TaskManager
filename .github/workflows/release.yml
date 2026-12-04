@@ -57,7 +57,7 @@ jobs:
           mkdir -p dist/linux/navaja-task-manager
           install -Dm755 "$BIN" dist/linux/navaja-task-manager/navaja-task-manager
           install -Dm644 packaging/linux/navaja-task-manager.desktop dist/linux/navaja-task-manager/share/applications/navaja-task-manager.desktop
-          tar -C dist/linux -czf dist/navaja-task-manager-linux-x86_64.tar.gz navaja-task-manager
+          tar -czf "$GITHUB_WORKSPACE/dist/navaja-task-manager-linux-x86_64.tar.gz" -C dist/linux navaja-task-manager
 
           VERSION="${GITHUB_REF_NAME#v}"
           if [[ ! "$VERSION" =~ ^[0-9] ]]; then VERSION="0.1.0"; fi
@@ -107,13 +107,34 @@ jobs:
             <key>CFBundleVersion</key><string>$VERSION</string>
           </dict></plist>
           EOF
-          tar -czf dist/navaja-task-manager-macos-aarch64.tar.gz -C dist "Navaja Task Manager.app"
+          tar -czf "$GITHUB_WORKSPACE/dist/navaja-task-manager-macos-aarch64.tar.gz" -C dist "Navaja Task Manager.app"
 
-      - name: Upload build artifact
+      - name: Upload Linux packages
+        if: runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
-          path: dist/*
+          path: |
+            dist/navaja-task-manager-linux-x86_64.tar.gz
+            dist/navaja-task-manager-linux-amd64.deb
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Windows package
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/navaja-task-manager-windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload macOS package
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/navaja-task-manager-macos-aarch64.tar.gz
           if-no-files-found: error
           retention-days: 14
 
