@@ -1,64 +1,154 @@
-# Architecture / Arquitectura
+# Arquitectura
 
-## Status / Estado
-**English:** Proposed design only; this is not implemented code. The GUI toolkit and module layout remain undecided.
-**Español:** Diseño propuesto; no es código implementado. La biblioteca gráfica y la estructura de módulos siguen pendientes de decisión.
+> **Estado:** diseño propuesto. Este documento describe la organización prevista; no representa código implementado.
 
-## High-level design / Diseño general
+## Objetivo
+
+Separar la interfaz gráfica, la lógica de aplicación y la comunicación con el sistema operativo. Así será posible probar la lógica sin depender de la interfaz y facilitar la portabilidad futura.
+
+## Diseño general
+
 ```text
-┌──────────────────────────────┐
-│ User Interface / Interfaz    │
-│ process table · controls     │
-└──────────────┬───────────────┘
-               │
-┌──────────────▼───────────────┐
-│ Application / Aplicación     │
-│ filtering · sorting · state  │
-│ refresh coordination         │
-└──────────────┬───────────────┘
-               │
-┌──────────────▼───────────────┐
-│ System Information           │
-│ Información del sistema      │
-│ process snapshots · metrics │
-└──────────────┬───────────────┘
-               │
-┌──────────────▼───────────────┐
-│ Operating System / SO        │
-└──────────────────────────────┘
+┌─────────────────────────────────────┐
+│             Interfaz                │
+│ Lista · búsqueda · controles        │
+└──────────────────┬──────────────────┘
+                   │ eventos y estado
+┌──────────────────▼──────────────────┐
+│          Capa de aplicación         │
+│ Selección · filtros · ordenamiento  │
+│ Coordinación de actualizaciones     │
+└──────────────────┬──────────────────┘
+                   │ modelos e interfaces
+┌──────────────────▼──────────────────┐
+│       Capa de información del SO    │
+│ Procesos · métricas · permisos      │
+│ Adaptadores de plataforma           │
+└──────────────────┬──────────────────┘
+                   │
+┌──────────────────▼──────────────────┐
+│          Sistema operativo          │
+└─────────────────────────────────────┘
 ```
 
-## Responsibilities / Responsabilidades
+## Responsabilidades
 
-### System information / Información del sistema
-- Collect process IDs, names, metrics, and available metadata. / Recopilar PID, nombres, métricas y metadatos disponibles.
-- Normalize platform-specific data into application-owned types. / Normalizar datos específicos de cada plataforma.
-- Treat missing, restricted, and stale metrics as normal conditions. / Tratar métricas ausentes, restringidas o desactualizadas como situaciones normales.
-- Keep destructive actions separate from passive inspection. / Separar las acciones destructivas de la consulta de información.
+### Interfaz gráfica
+- Presentar procesos y datos disponibles.
+- Permitir buscar, ordenar, seleccionar y solicitar acciones.
+- Mostrar estados de carga, ausencia de datos y errores.
+- No ejecutar directamente operaciones del sistema.
+- Evitar redibujados y animaciones innecesarios.
 
-### Application layer / Capa de aplicación
-- Own filtering, sorting, selection, and refresh state. / Gestionar filtros, ordenamiento, selección y estado de actualización.
-- Keep domain logic independent of GUI widgets. / Mantener la lógica independiente de los componentes gráficos.
-- Handle processes that disappear between listing and an action. / Gestionar procesos que desaparezcan antes de ejecutar una acción.
-- Prevent slow system calls from freezing the interface. / Evitar que llamadas lentas bloqueen la interfaz.
+### Capa de aplicación
+- Mantener el estado de la vista y la selección.
+- Aplicar filtros y ordenamiento.
+- Coordinar actualizaciones sin bloquear la interfaz.
+- Comprobar que una acción siga correspondiendo al proceso seleccionado.
+- Traducir errores técnicos a mensajes comprensibles.
 
-### User interface / Interfaz de usuario
-- Show a readable process list and essential controls. / Mostrar una lista legible y controles esenciales.
-- Keep the layout compact and keyboard-friendly. / Mantener una distribución compacta y cómoda para teclado.
-- Avoid unnecessary animations and redraws. / Evitar animaciones y redibujados innecesarios.
-- Explain permissions and action results clearly. / Explicar claramente permisos y resultados.
+### Capa de información del sistema
+- Consultar procesos y métricas disponibles.
+- Normalizar los datos en modelos independientes de la plataforma.
+- Gestionar permisos insuficientes y procesos que desaparezcan.
+- Separar operaciones de consulta de acciones que modifican procesos.
+- Proporcionar adaptadores específicos para cada sistema operativo.
 
-## Resource efficiency / Eficiencia de recursos
-Prefer event-driven updates when practical; otherwise use a conservative configurable refresh interval. Avoid one worker per process or per UI frame. Reuse system-information objects when supported and measure actual resource use.
+## Modelo conceptual de proceso
 
-Preferir actualizaciones por eventos cuando sea posible; de lo contrario, usar un intervalo configurable y conservador. Evitar un hilo por proceso o por fotograma. Reutilizar objetos de información del sistema cuando sea posible y medir el consumo real.
+| Campo | Descripción |
+|---|---|
+| PID | Identificador del proceso |
+| Nombre | Nombre visible |
+| CPU | Métrica de uso disponible |
+| Memoria | Memoria atribuida según la métrica disponible |
+| Estado | Estado del proceso, si está disponible |
+| Usuario | Propietario, si está disponible y permitido |
 
-## Platform strategy / Estrategia de plataformas
-Linux is the proposed first target. Windows and macOS are future portability goals, not current support guarantees.
+Los campos opcionales deben representar explícitamente los datos no disponibles. Las métricas deberán documentar unidades, significado y limitaciones por plataforma.
 
-Linux es el primer objetivo propuesto. Windows y macOS son objetivos futuros de portabilidad, no plataformas con soporte garantizado actualmente.
+## Actualización de información
 
-## Technology decisions / Decisiones tecnológicas
-Rust is planned. Iced is a GUI candidate and sysinfo is being evaluated for process information; neither dependency is final.
+La frecuencia de actualización será configurable y conservadora. Se evitará crear un hilo por proceso, consultar en cada fotograma, ejecutar actualizaciones simultáneas innecesarias o bloquear la interfaz durante consultas al sistema.
 
-Rust es el lenguaje previsto. Iced es una alternativa para la interfaz y sysinfo está en evaluación para obtener información de procesos; ninguna dependencia es definitiva.
+La estrategia definitiva se elegirá después de medir el coste real de las consultas.
+
+## Seguridad y permisos
+
+La consulta básica no debe requerir privilegios elevados globales. Las acciones de finalización estarán separadas de la lectura de procesos, requerirán una solicitud explícita y comunicarán los errores. Nunca se finalizarán procesos automáticamente.
+
+## Portabilidad
+
+Linux será la primera plataforma objetivo. El núcleo utilizará modelos independientes del sistema operativo y las operaciones específicas se implementarán mediante adaptadores. Windows y macOS solo se declararán compatibles cuando existan implementaciones y pruebas reales.
+
+## Tecnologías en evaluación
+
+Rust es el lenguaje previsto. Iced es candidato para la interfaz y sysinfo está en evaluación para consultar procesos. Antes de adoptar dependencias se revisarán licencia, mantenimiento, compatibilidad, API y coste en compilación y ejecución.
+
+---
+
+# Architecture
+
+> **Status:** proposed design. This document describes the intended structure, not implemented code.
+
+## Goal
+
+Separate the graphical interface, application logic, and operating-system integration. This allows core logic to be tested independently and makes future portability easier.
+
+## High-level design
+
+```text
+┌─────────────────────────────────────┐
+│             User interface          │
+│ List · search · controls            │
+└──────────────────┬──────────────────┘
+                   │ events and state
+┌──────────────────▼──────────────────┐
+│          Application layer          │
+│ Selection · filters · sorting       │
+│ Refresh coordination                │
+└──────────────────┬──────────────────┘
+                   │ models and interfaces
+┌──────────────────▼──────────────────┐
+│        OS information layer         │
+│ Processes · metrics · permissions   │
+│ Platform adapters                   │
+└──────────────────┬──────────────────┘
+                   │
+┌──────────────────▼──────────────────┐
+│          Operating system           │
+└─────────────────────────────────────┘
+```
+
+## Responsibilities
+
+The UI presents process data and requests actions but does not call system operations directly. The application layer owns view state, selection, filtering, sorting, refresh coordination, and user-friendly error translation. The system layer retrieves process data, normalizes platform-specific values, handles permission restrictions and disappearing processes, and isolates platform-specific operations.
+
+## Conceptual process model
+
+| Field | Description |
+|---|---|
+| PID | Process identifier |
+| Name | Display name |
+| CPU | Available CPU-use metric |
+| Memory | Memory attributed according to the available metric |
+| State | Process state, when available |
+| User | Owner, when available and permitted |
+
+Unavailable optional fields must be represented explicitly. Metric units, meaning, and platform limitations must be documented.
+
+## Refresh strategy
+
+Refresh frequency should be configurable and conservative. Avoid one thread per process, polling every UI frame, unnecessary concurrent refreshes, and blocking the UI during system queries. The final strategy will be chosen after measuring query cost.
+
+## Security and permissions
+
+Basic inspection should not require global elevated privileges. Termination actions must be separate from process listing, explicitly requested, and report errors. Processes must never be terminated automatically.
+
+## Portability
+
+Linux is the first target. Core models should remain platform-independent, while platform-specific operations live behind adapters. Windows and macOS will only be supported after real implementations and tests exist.
+
+## Technologies under evaluation
+
+Rust is planned. Iced is a GUI candidate and sysinfo is being evaluated for process access. Review dependency licenses, maintenance, compatibility, API, and build/runtime cost before adoption.
