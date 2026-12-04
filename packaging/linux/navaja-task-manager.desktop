@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Navaja Task Manager
-Comment=Inspect running processes and system resources
+Comment=Consulta los procesos y recursos del sistema
 Exec=navaja-task-manager
-Icon=utilities-system-monitor
+Icon=navaja-task-manager
 Terminal=false
 Categories=System;Monitor;Utility;
 StartupNotify=true
