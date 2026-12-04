@@ -2,12 +2,16 @@
 
 ¡Gracias por tu interés en contribuir a Navaja Task Manager! Queremos que los cambios sean claros, útiles y fáciles de revisar.
 
+## Estado del proyecto
+
+Navaja Task Manager ya cuenta con una aplicación de escritorio implementada en Rust e Iced. El núcleo consulta procesos y métricas del sistema; la interfaz permite buscar, ordenar y consultar detalles. La aplicación permanece en modo de solo lectura. Consulta el [README](README.md) y la [hoja de ruta](ROADMAP.md) para conocer el estado real de las funciones y el trabajo pendiente.
+
 ## Antes de empezar
 
 1. Lee el [README](README.md), la [hoja de ruta](ROADMAP.md) y la [arquitectura](docs/ARCHITECTURE.md).
 2. Busca issues y pull requests existentes para evitar duplicados.
 3. Si el cambio afecta la arquitectura, incorpora una función importante o modifica varias plataformas, abre primero un issue para discutirlo.
-4. Recuerda que el proyecto está en fase de planificación y documentación; todavía no existe una aplicación ejecutable.
+4. Revisa las instrucciones para agentes en [AGENTS.md](AGENTS.md) y los límites de [AUTONOMOUS_MODE.md](AUTONOMOUS_MODE.md).
 
 ## Flujo de trabajo
 
@@ -29,6 +33,19 @@
 - No ejecutes acciones destructivas sobre procesos sin una solicitud explícita.
 - No incluyas contraseñas, tokens, datos personales ni configuraciones privadas.
 
+## Verificaciones locales
+
+Desde la raíz del repositorio, ejecuta:
+
+```bash
+cargo fmt --all -- --check
+cargo check --all-targets --all-features
+cargo test --all-features
+cargo clippy --all-targets --all-features -- -D warnings
+```
+
+Las verificaciones de compilación y ejecución deben realizarse también en las plataformas afectadas cuando sea posible. No declares compatibilidad con un sistema operativo basándote únicamente en una compilación cruzada.
+
 ## Commits
 
 Se recomiendan mensajes breves con prefijos como docs:, feat:, fix: y test:. Ejemplos: docs: mejorar la guía de desarrollo; feat: añadir modelo de procesos; fix: gestionar métricas no disponibles.
@@ -47,22 +64,14 @@ Al participar, aceptas respetar el [Código de conducta](CODE_OF_CONDUCT.md).
 
 # Contributing
 
-Thank you for your interest in contributing to Navaja Task Manager. We aim to keep changes clear, useful, and easy to review.
+Thank you for your interest in contributing to Navaja Task Manager. The project already includes a Rust and Iced desktop application. Its core collects process and system metrics, while the interface supports searching, sorting, and inspecting process details. The application is read-only. Check the README and roadmap for the current implementation status and remaining work.
 
-## Before you start
+Before making changes, read the README, roadmap, and architecture guide; check existing issues and pull requests; and discuss architectural or cross-platform changes in an issue first. Review AGENTS.md and AUTONOMOUS_MODE.md when working with coding agents.
 
-Read the README, roadmap, and architecture guide; check existing issues and pull requests; discuss architectural or cross-platform changes in an issue first. The project is still in its planning and documentation phase, with no executable application yet.
-
-## Workflow
-
-Fork the repository, create a descriptive branch, keep changes focused, add or update tests when behavior changes, update Spanish and English documentation where appropriate, run available checks, and open a pull request explaining the problem, solution, tests, and limitations.
-
-## Quality standards
+Fork the repository, create a descriptive branch, keep changes focused, add or update tests when behavior changes, update Spanish and English documentation where appropriate, run the available checks, and open a pull request explaining the problem, solution, tests, and limitations.
 
 Write idiomatic and maintainable Rust, handle errors explicitly, isolate platform-specific code, avoid unnecessary polling and UI updates, justify new dependencies, require explicit user intent for destructive process actions, and never commit secrets or personal data.
 
-## Commits, issues, and pull requests
-
 Use concise commit prefixes such as docs:, feat:, fix:, and test:. Use issue templates and include reproduction steps, expected and actual results, and environment details. Remove private information from logs. Pull requests must explain what changed, why, how it was tested, and what remains incomplete. Never claim checks passed if they were not run.
 
-By contributing, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+By contributing, you agree to follow the Code of Conduct.
