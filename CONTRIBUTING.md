@@ -1,43 +1,68 @@
-# Contributing / Cómo contribuir
+# Cómo contribuir
 
-## English
-Thank you for considering a contribution! Before starting, read the [README](README.md), [roadmap](ROADMAP.md), and [architecture](docs/ARCHITECTURE.md). Check existing issues and pull requests; discuss substantial changes in an issue first.
+¡Gracias por tu interés en contribuir a Navaja Task Manager! Queremos que los cambios sean claros, útiles y fáciles de revisar.
 
-### Current status
-This repository is in the documentation and design phase. There is no application source code or established build process yet.
+## Antes de empezar
 
-### Workflow
-1. Fork the repository and create a descriptive branch.
-2. Make a focused change; avoid unrelated refactors.
-3. Add or update tests when executable code exists and behavior changes.
-4. Update documentation when behavior or architecture changes.
-5. Run available project checks and open a pull request explaining motivation, changes, and testing.
+1. Lee el [README](README.md), la [hoja de ruta](ROADMAP.md) y la [arquitectura](docs/ARCHITECTURE.md).
+2. Busca issues y pull requests existentes para evitar duplicados.
+3. Si el cambio afecta la arquitectura, incorpora una función importante o modifica varias plataformas, abre primero un issue para discutirlo.
+4. Recuerda que el proyecto está en fase de planificación y documentación; todavía no existe una aplicación ejecutable.
 
-### Expectations
-Write clear, idiomatic Rust; handle errors explicitly; isolate platform-specific code; avoid unnecessary polling; never commit credentials, personal data, or machine-specific configuration. Process-management actions must be treated as potentially disruptive.
+## Flujo de trabajo
 
-Use concise commit messages, e.g. `docs: improve architecture guide`. Report issues with reproduction steps, expected and actual behavior, and environment details. Remove private information from logs.
+1. Haz un fork del repositorio.
+2. Crea una rama descriptiva, por ejemplo: docs/mejorar-readme, feat/lista-procesos o fix/metricas.
+3. Realiza cambios pequeños y enfocados.
+4. Añade o actualiza pruebas cuando exista código y cambie su comportamiento.
+5. Actualiza la documentación en español e inglés cuando corresponda.
+6. Ejecuta las verificaciones disponibles y comprueba que no haya cambios ajenos.
+7. Abre un pull request explicando el problema, la solución, las pruebas y las limitaciones.
 
-By contributing, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+## Criterios de calidad
+
+- Escribe Rust idiomático, claro y mantenible.
+- Gestiona los errores explícitamente.
+- Separa la lógica principal del código específico de cada sistema operativo.
+- Evita consultas periódicas y actualizaciones de interfaz innecesarias.
+- Justifica las dependencias nuevas.
+- No ejecutes acciones destructivas sobre procesos sin una solicitud explícita.
+- No incluyas contraseñas, tokens, datos personales ni configuraciones privadas.
+
+## Commits
+
+Se recomiendan mensajes breves con prefijos como docs:, feat:, fix: y test:. Ejemplos: docs: mejorar la guía de desarrollo; feat: añadir modelo de procesos; fix: gestionar métricas no disponibles.
+
+## Reportar problemas
+
+Utiliza las plantillas de issues. Incluye pasos para reproducir el problema, resultado esperado y obtenido, y datos del entorno. Elimina nombres de usuario, rutas privadas, tokens y otros datos sensibles de registros y capturas.
+
+## Pull requests
+
+Cada pull request debe tener un propósito concreto. Explica qué cambió, por qué, cómo se comprobó y qué aspectos siguen pendientes. Si una verificación no pudo ejecutarse, indícalo; nunca afirmes que las pruebas pasaron si no se ejecutaron.
+
+Al participar, aceptas respetar el [Código de conducta](CODE_OF_CONDUCT.md).
 
 ---
 
-## Español
-¡Gracias por considerar contribuir! Antes de comenzar, lee el [README](README.md), la [hoja de ruta](ROADMAP.md) y la [arquitectura](docs/ARCHITECTURE.md). Revisa los issues y pull requests existentes; conversa primero en un issue sobre los cambios importantes.
+# Contributing
 
-### Estado actual
-Este repositorio está en la fase de documentación y diseño. Todavía no existe código de la aplicación ni un proceso de compilación establecido.
+Thank you for your interest in contributing to Navaja Task Manager. We aim to keep changes clear, useful, and easy to review.
 
-### Flujo de trabajo
-1. Crea un fork y una rama con un nombre descriptivo.
-2. Realiza un cambio concreto; evita refactorizaciones no relacionadas.
-3. Añade o actualiza pruebas cuando exista código ejecutable y cambie su comportamiento.
-4. Actualiza la documentación cuando cambie el comportamiento o la arquitectura.
-5. Ejecuta las verificaciones disponibles y abre un pull request explicando la motivación, los cambios y las pruebas.
+## Before you start
 
-### Expectativas
-Escribe Rust claro e idiomático; gestiona los errores explícitamente; aísla el código específico de cada plataforma; evita consultas innecesarias; nunca incluyas credenciales, datos personales ni configuraciones específicas de tu equipo. Las acciones sobre procesos deben tratarse como potencialmente disruptivas.
+Read the README, roadmap, and architecture guide; check existing issues and pull requests; discuss architectural or cross-platform changes in an issue first. The project is still in its planning and documentation phase, with no executable application yet.
 
-Usa mensajes de commit concisos, por ejemplo: `docs: improve architecture guide`. Reporta problemas con pasos para reproducirlos, comportamiento esperado y real, e información del entorno. Elimina datos privados de los registros.
+## Workflow
 
-Al contribuir, aceptas el [Código de conducta](CODE_OF_CONDUCT.md).
+Fork the repository, create a descriptive branch, keep changes focused, add or update tests when behavior changes, update Spanish and English documentation where appropriate, run available checks, and open a pull request explaining the problem, solution, tests, and limitations.
+
+## Quality standards
+
+Write idiomatic and maintainable Rust, handle errors explicitly, isolate platform-specific code, avoid unnecessary polling and UI updates, justify new dependencies, require explicit user intent for destructive process actions, and never commit secrets or personal data.
+
+## Commits, issues, and pull requests
+
+Use concise commit prefixes such as docs:, feat:, fix:, and test:. Use issue templates and include reproduction steps, expected and actual results, and environment details. Remove private information from logs. Pull requests must explain what changed, why, how it was tested, and what remains incomplete. Never claim checks passed if they were not run.
+
+By contributing, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
