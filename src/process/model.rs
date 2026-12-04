@@ -23,7 +23,13 @@ impl ProcessInfo {
         let needle = query.to_lowercase();
         self.name.to_lowercase().contains(&needle)
             || self.pid.to_string().contains(query)
-            || self.executable_path.as_ref().is_some_and(|path| path.to_lowercase().contains(&needle))
-            || self.command_line.as_ref().is_some_and(|line| line.to_lowercase().contains(&needle))
+            || self
+                .executable_path
+                .as_ref()
+                .is_some_and(|path| path.to_lowercase().contains(&needle))
+            || self
+                .command_line
+                .as_ref()
+                .is_some_and(|line| line.to_lowercase().contains(&needle))
     }
 }
