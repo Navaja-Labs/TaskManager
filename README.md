@@ -1,136 +1,70 @@
 # Navaja Task Manager
 
-**English** | [Español](#español)
+**Español** | [English](#english)
 
-A lightweight, open-source task manager planned in Rust, focused on process visibility, essential system metrics, and careful resource usage.
+Administrador de tareas de escritorio, ligero y diseñado para ofrecer una vista clara de los procesos y sus recursos, sin convertirse en una suite de monitorización pesada.
 
-> **Project status: planning / documentation phase.** No application implementation exists yet. Features and technologies described here are goals or candidates, not working functionality.
+> [!IMPORTANT]
+> **Estado: planificación y documentación.** El repositorio todavía no contiene una aplicación ejecutable ni código Rust. Todas las funciones descritas son objetivos, no características disponibles.
 
-## Vision
+## Objetivo
 
-Build a clean, responsive task manager that makes it easy to understand what is running and manage processes without the overhead of a large monitoring suite.
+Crear una herramienta rápida, clara y eficiente para consultar los procesos del sistema y gestionarlos de forma consciente. La prioridad es ofrecer lo esencial con bajo consumo de CPU y memoria, incluso cuando la aplicación permanece abierta en segundo plano.
 
-## Goals
+## Principios
 
-- Show running processes and useful resource information.
-- Sort and filter processes quickly.
-- Provide explicit, understandable process-management actions.
-- Keep CPU and memory overhead low, including while idle.
-- Start with Linux and keep the design portable.
-- Keep the interface simple, readable, and keyboard-friendly.
-
-## Planned features
-
-| Area | Planned capability | Status |
-|---|---|---|
-| Processes | Process list with PID and name | Planned |
-| Metrics | Per-process CPU and memory usage | Planned |
-| Navigation | Sorting and filtering | Planned |
-| Actions | User-triggered process termination | Planned |
-| Overview | Compact CPU and memory summary | Planned |
-| Platforms | Linux first; Windows/macOS evaluated later | Planned |
-
-## Technology direction
-
-- **Language:** Rust.
-- **GUI:** Iced is being considered; not finalized.
-- **Process information:** a library such as `sysinfo` is being evaluated.
-- **Configuration:** a human-readable format may be introduced when needed.
-
-Final dependency and architecture decisions will be documented before implementation.
-
-## Resource-efficiency principles
-
-- Avoid unnecessarily frequent polling.
-- Keep background work bounded.
-- Update the interface only when useful data changes.
-- Prefer a compact interface over decorative effects.
-- Measure real idle and active resource use.
-
-## Platform strategy
-
-Linux is the proposed first target. Windows and macOS are future portability goals. Cross-platform compatibility is not guaranteed until platform backends and CI builds exist.
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Feature scope](docs/FEATURES.md)
-- [Development guide](docs/DEVELOPMENT.md)
-- [Roadmap](ROADMAP.md)
-- [Contributing](CONTRIBUTING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Security policy](SECURITY.md)
-- [Support](SUPPORT.md)
-
-## Development
-
-There is no executable code or Cargo project yet. Build and run instructions will be added with the first implementation.
-
-## Contributing
-
-Documentation, design discussions, and issue reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-A license has not yet been selected. Until one is added, do not assume that the source or documentation may be redistributed or modified under an open-source license.
-
----
-
-# Español
-
-Un administrador de tareas ligero, planeado en Rust, centrado en visualizar procesos, consultar métricas esenciales del sistema y utilizar los recursos con cuidado.
-
-> **Estado del proyecto: planificación y documentación.** Todavía no existe una implementación de la aplicación. Las funciones y tecnologías descritas son objetivos o alternativas, no funcionalidades disponibles.
-
-## Visión
-
-Crear un administrador de tareas limpio y ágil que permita entender qué se está ejecutando y gestionar procesos sin la sobrecarga de una suite completa de monitorización.
-
-## Objetivos
-
-- Mostrar los procesos activos y su información de recursos.
-- Ordenar y filtrar procesos rápidamente.
-- Ofrecer acciones explícitas y comprensibles para gestionar procesos.
-- Mantener bajo el consumo de CPU y memoria, incluso en reposo.
-- Comenzar con Linux y diseñar pensando en la portabilidad.
-- Mantener una interfaz sencilla, legible y compatible con el teclado.
+- **Ligero:** minimizar el consumo de RAM y CPU, especialmente en reposo.
+- **Claro:** mostrar información útil sin saturar la interfaz.
+- **Seguro:** ninguna acción destructiva se ejecutará automáticamente.
+- **Nativo:** respetar las particularidades y permisos de cada sistema operativo.
+- **Mantenible:** separar interfaz, lógica de aplicación y acceso al sistema.
+- **Accesible:** navegación por teclado y mensajes de error comprensibles.
 
 ## Funciones previstas
 
-| Área | Funcionalidad prevista | Estado |
+| Área | Funcionalidad | Estado |
 |---|---|---|
-| Procesos | Lista con PID y nombre | Planeada |
-| Métricas | Uso de CPU y memoria por proceso | Planeada |
-| Navegación | Ordenamiento y filtrado | Planeados |
-| Acciones | Finalización de procesos iniciada por el usuario | Planeada |
-| Resumen | Resumen compacto de CPU y memoria | Planeado |
-| Plataformas | Linux primero; Windows/macOS después | Planeado |
+| Procesos | Lista con PID, nombre y metadatos disponibles | Planeada |
+| Recursos | Uso de CPU y memoria por proceso | Planeada |
+| Organización | Búsqueda, filtros y ordenamiento | Planeada |
+| Gestión | Solicitar la finalización de un proceso seleccionado | Planeada |
+| Resumen | Información general de CPU y memoria | Planeada |
+| Experiencia | Interfaz compacta y navegación por teclado | Planeada |
+| Plataformas | Linux primero; Windows y macOS después | Planeada |
 
-## Tecnologías previstas
+Las métricas pueden variar según el sistema operativo y los permisos. Los datos no disponibles deberán identificarse como tales, nunca mostrarse como si fueran cero.
+
+## Tecnologías en evaluación
 
 - **Lenguaje:** Rust.
-- **Interfaz gráfica:** Iced está en evaluación; aún no se ha elegido.
-- **Información de procesos:** se está evaluando una biblioteca como `sysinfo`.
-- **Configuración:** se podría incorporar un formato legible cuando sea necesario.
+- **Interfaz gráfica:** Iced es una opción candidata; todavía no se ha decidido.
+- **Información de procesos:** se evalúa sysinfo u otra alternativa adecuada.
+- **Configuración:** se elegirá un formato sencillo cuando existan ajustes reales que guardar.
 
-Las decisiones definitivas sobre dependencias y arquitectura se documentarán antes de implementar.
+Ninguna dependencia será definitiva hasta documentar su función, licencia, compatibilidad, mantenimiento e impacto en el consumo.
 
-## Principios de eficiencia
+## Rendimiento y eficiencia
 
-- Evitar consultas repetitivas innecesarias.
-- Mantener limitado el trabajo en segundo plano.
-- Actualizar la interfaz cuando existan datos útiles nuevos.
-- Preferir una interfaz compacta frente a efectos decorativos.
-- Medir el consumo real en reposo y durante el uso.
+El bajo consumo no se dará por hecho: se medirá. El diseño buscará evitar consultas demasiado frecuentes, reutilizar datos cuando sea posible, mantener acotado el trabajo en segundo plano, evitar bloqueos de la interfaz y medir CPU y memoria tanto en reposo como durante la actividad.
 
-## Estrategia de plataformas
+## Seguridad al gestionar procesos
 
-Linux es el primer objetivo propuesto. Windows y macOS son objetivos futuros de portabilidad. No se garantiza compatibilidad multiplataforma hasta contar con implementaciones específicas y compilaciones de CI.
+Finalizar un proceso puede provocar pérdida de trabajo o interrumpir servicios. Por eso:
+- La aplicación nunca finalizará procesos automáticamente.
+- La acción identificará claramente el proceso seleccionado.
+- Las acciones disruptivas requerirán confirmación.
+- Se respetarán los permisos del usuario.
+- No se solicitarán privilegios elevados para consultar información básica.
+- Los errores se comunicarán claramente.
+
+## Plataformas
+
+**Primera etapa: Linux.** El diseño buscará facilitar la portabilidad, pero Windows y macOS no se considerarán compatibles hasta contar con implementaciones y pruebas reales.
 
 ## Documentación
 
 - [Arquitectura](docs/ARCHITECTURE.md)
-- [Alcance de funciones](docs/FEATURES.md)
+- [Funciones y alcance](docs/FEATURES.md)
 - [Guía de desarrollo](docs/DEVELOPMENT.md)
 - [Hoja de ruta](ROADMAP.md)
 - [Cómo contribuir](CONTRIBUTING.md)
@@ -140,12 +74,87 @@ Linux es el primer objetivo propuesto. Windows y macOS son objetivos futuros de 
 
 ## Desarrollo
 
-Todavía no hay código ejecutable ni proyecto Cargo. Las instrucciones para compilar y ejecutar se añadirán con la primera implementación.
+Todavía no existe un proyecto Cargo, por lo que no hay comandos válidos para compilar o ejecutar la aplicación. Las instrucciones se añadirán con la primera implementación.
 
-## Contribuciones
+## Contribuir
 
-Son bienvenidas las contribuciones a la documentación, las propuestas de diseño y los reportes de problemas. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md).
+Se aceptan propuestas, revisiones de documentación y conversaciones sobre el diseño. Antes de enviar cambios, consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
-Todavía no se ha elegido una licencia. Hasta que se añada una, no debe asumirse que el código o la documentación pueden redistribuirse o modificarse bajo una licencia de código abierto.
+La licencia está pendiente de decisión. Hasta que se incorpore un archivo de licencia, no debe asumirse que el proyecto puede reutilizarse, modificarse o redistribuirse bajo una licencia de código abierto.
+
+---
+
+# English
+
+A lightweight desktop task manager planned in Rust. It aims to provide a clear view of running processes and resource usage without becoming a heavy monitoring suite.
+
+> [!IMPORTANT]
+> **Status: planning and documentation.** This repository does not yet contain an executable application or Rust source code. All features below are goals, not available functionality.
+
+## Purpose
+
+Build a fast, clear, resource-conscious tool for inspecting and deliberately managing system processes. The priority is essential functionality with low CPU and memory use, including while idle.
+
+## Principles
+
+- **Lightweight:** minimize RAM and CPU use, especially while idle.
+- **Clear:** show useful information without clutter.
+- **Safe:** destructive actions must never happen automatically.
+- **Native:** respect operating-system behavior and permissions.
+- **Maintainable:** separate the UI, application logic, and system access.
+- **Accessible:** support keyboard navigation and understandable errors.
+
+## Planned features
+
+| Area | Capability | Status |
+|---|---|---|
+| Processes | List with PID, name, and available metadata | Planned |
+| Resources | Per-process CPU and memory usage | Planned |
+| Organization | Search, filtering, and sorting | Planned |
+| Management | Request termination of a selected process | Planned |
+| Overview | General CPU and memory information | Planned |
+| Experience | Compact UI and keyboard navigation | Planned |
+| Platforms | Linux first; Windows and macOS later | Planned |
+
+Metrics may vary by operating system and permissions. Unavailable data must be identified as unavailable, never presented as zero.
+
+## Technologies under evaluation
+
+Rust is the planned language. Iced is a GUI candidate, while sysinfo or another suitable library is being evaluated for process information. A configuration format will be selected when persistent settings are needed. Dependencies will be reviewed for purpose, license, compatibility, maintenance, and resource impact before adoption.
+
+## Performance and efficiency
+
+Low resource usage will be measured, not assumed. The design will avoid excessive polling, reuse data where practical, bound background work, keep system calls from blocking the UI, and measure CPU and memory use while idle and active.
+
+## Process-management safety
+
+The application will never terminate processes automatically. It will identify the selected process, confirm disruptive actions, respect user permissions, avoid requiring elevated privileges for basic inspection, and clearly report errors.
+
+## Platforms
+
+**First target: Linux.** Windows and macOS will not be considered supported until real platform implementations and tests exist.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Features and scope](docs/FEATURES.md)
+- [Development guide](docs/DEVELOPMENT.md)
+- [Roadmap](ROADMAP.md)
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Support](SUPPORT.md)
+
+## Development
+
+There is no Cargo project yet, so no valid build or run commands are available. Instructions will be added with the first implementation.
+
+## Contributing
+
+Design proposals, documentation improvements, and discussion are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+The license has not yet been selected. Until a license file is added, do not assume the project may be reused, modified, or redistributed under an open-source license.
