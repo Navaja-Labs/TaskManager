@@ -1,20 +1,47 @@
-## Summary / Resumen
+## Resumen
 
-Describe what this pull request changes and why. / Describe qué cambia este pull request y por qué.
+¿Qué problema resuelve este cambio y por qué es necesario?
 
-## Changes / Cambios
+## Cambios realizados
 
 -
 
-## Testing / Pruebas
+## Pruebas
 
-- [ ] Tests added or updated where appropriate. / Se añadieron o actualizaron pruebas cuando corresponde.
-- [ ] Relevant checks run, or reason explained. / Se ejecutaron las verificaciones o se explicó por qué no.
-- [ ] Documentation updated where needed. / Se actualizó la documentación cuando fue necesario.
+- [ ] Añadí o actualicé pruebas cuando corresponde.
+- [ ] Ejecuté las verificaciones pertinentes.
+- [ ] Expliqué las verificaciones que no pude ejecutar.
+- [ ] Actualicé la documentación en español e inglés.
 
-## Checklist / Lista de verificación
+## Lista de revisión
 
-- [ ] The change is focused and has no unrelated modifications. / El cambio está enfocado y no incluye modificaciones ajenas.
-- [ ] No secrets, credentials, or personal data are included. / No incluye secretos, credenciales ni datos personales.
-- [ ] Platform-specific behavior is documented. / Se documentó el comportamiento específico de cada plataforma.
-- [ ] User-visible behavior and limitations are explained. / Se explicó el comportamiento visible y sus limitaciones.
+- [ ] El cambio tiene un alcance claro y no incluye modificaciones ajenas.
+- [ ] No contiene secretos, credenciales ni datos personales.
+- [ ] Gestiona errores y casos límite relevantes.
+- [ ] Documenta las diferencias específicas de plataforma.
+- [ ] Explica las limitaciones conocidas.
+
+---
+
+## Summary
+
+What problem does this change solve, and why is it needed?
+
+## Changes made
+
+-
+
+## Testing
+
+- [ ] Added or updated tests where applicable.
+- [ ] Ran the relevant checks.
+- [ ] Explained checks that could not be run.
+- [ ] Updated Spanish and English documentation.
+
+## Review checklist
+
+- [ ] The change is focused and includes no unrelated modifications.
+- [ ] Contains no secrets, credentials, or personal data.
+- [ ] Handles relevant errors and edge cases.
+- [ ] Documents platform-specific behavior.
+- [ ] Explains known limitations.
