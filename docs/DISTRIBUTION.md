@@ -1,17 +1,15 @@
-# Distribución / Distribution
+# Distribución e instalación
 
-**Español**
-
-Navaja Task Manager se distribuye como aplicación nativa. No requiere abrir Cargo ni una terminal para su uso cotidiano.
+Navaja Task Manager se distribuye como una aplicación de escritorio nativa. Para el uso cotidiano no se necesita Cargo ni una terminal.
 
 ## Linux x86_64
 
-Las versiones publicadas incluyen:
+Las versiones incluyen dos formatos:
 
-- **DEB:** instala el paquete con el gestor de paquetes de Debian/Ubuntu y derivados.
-- **TAR.GZ:** contiene el ejecutable y el archivo de integración con el menú de aplicaciones. Extrae el archivo y ejecuta `navaja-task-manager/navaja-task-manager`.
+- **DEB:** instala el ejecutable, el acceso al menú de aplicaciones y el icono de Navaja Labs. Está dirigido a Debian, Ubuntu y distribuciones compatibles.
+- **TAR.GZ:** contiene el ejecutable y los recursos de integración con el escritorio. Extrae el archivo y ejecuta `navaja-task-manager/navaja-task-manager`.
 
-El paquete DEB instala el ejecutable en `/usr/bin` y el acceso de escritorio en `/usr/share/applications`. Puede instalarse en CachyOS/Arch mediante herramientas compatibles con paquetes DEB, aunque el formato recomendado para Arch es el archivo TAR.GZ o un paquete nativo futuro.
+En CachyOS/Arch se recomienda utilizar el archivo TAR.GZ; el paquete DEB no es el formato nativo de esas distribuciones.
 
 ## Windows x86_64
 
@@ -19,22 +17,20 @@ Descarga el ZIP, extráelo y ejecuta `navaja-task-manager.exe`.
 
 ## macOS Apple Silicon
 
-Descarga el TAR.GZ, extráelo y abre `Navaja Task Manager.app`. Esta compilación inicial está dirigida a Apple Silicon.
+Descarga el TAR.GZ, extráelo y abre `Navaja Task Manager.app`. Esta compilación está dirigida a equipos Apple Silicon.
 
 ## Compilaciones automáticas
 
-- Cada etiqueta Git que comience por `v` genera paquetes para las plataformas configuradas y publica un GitHub Release.
-- La ejecución manual del workflow genera artefactos de prueba, sin publicar una versión.
-- Las compilaciones no están firmadas ni notarizadas en esta etapa. macOS puede mostrar advertencias de Gatekeeper y Windows puede mostrar una advertencia de editor desconocido.
+- Cada etiqueta Git que comience por `v` inicia compilaciones para las plataformas configuradas y publica un GitHub Release.
+- La ejecución manual del flujo de trabajo genera artefactos de prueba, sin publicar una versión.
+- Las compilaciones iniciales no están firmadas ni notarizadas. macOS puede mostrar advertencias de Gatekeeper y Windows puede mostrar una advertencia de editor desconocido.
 
----
+## Compilar desde el código fuente
 
-**English**
+Consulta los requisitos de desarrollo en [Guía de desarrollo](DEVELOPMENT.md). En general:
 
-Navaja Task Manager is distributed as a native desktop application. Cargo and a terminal are not needed for normal use.
-
-- **Linux x86_64:** DEB package and TAR.GZ portable archive.
-- **Windows x86_64:** ZIP containing the standalone executable.
-- **macOS Apple Silicon:** TAR.GZ containing a native `.app` bundle.
-
-Tagging a commit with a version such as `v0.1.0` triggers platform builds and creates a GitHub Release. Manually running the workflow creates test artifacts only. Initial builds are not code-signed or notarized.
+```bash
+cargo check
+cargo test
+cargo build --release
+```
