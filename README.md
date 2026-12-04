@@ -23,6 +23,18 @@ Administrador de tareas de escritorio, ligero y modular, desarrollado en Rust. L
 - Tokio como runtime de temporizador de Iced.
 - sysinfo 0.33 para información del sistema.
 
+## Aplicación independiente y descargas
+
+El repositorio incluye compilación automatizada para generar paquetes nativos:
+
+- Linux x86_64: paquete DEB y archivo TAR.GZ portable.
+- Windows x86_64: ZIP con el ejecutable independiente.
+- macOS Apple Silicon: aplicación `.app` dentro de TAR.GZ.
+
+Las versiones se publican en [GitHub Releases](https://github.com/Navaja-Labs/TaskManager/releases). Cada etiqueta `v*` inicia la compilación y publicación automática. La primera versión debe publicarse creando una etiqueta, por ejemplo `v0.1.0`.
+
+Consulta [Distribución e instalación](docs/DISTRIBUTION.md) para conocer los formatos y sus limitaciones.
+
 ## Compilar y ejecutar
 
 Se requiere Rust y Cargo. En Linux, instala las bibliotecas de desarrollo que Iced/wgpu requiera para tu distribución.
@@ -83,4 +95,6 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo build --release
 ~~~
 
-The application is read-only; process termination is not implemented. Linux is the first validation target. Windows and macOS require application-level testing. The project license remains undecided.
+The repository includes automated standalone builds: Linux x86_64 (DEB and TAR.GZ), Windows x86_64 (ZIP), and macOS Apple Silicon (APP bundle in TAR.GZ). Tagged versions are published through [GitHub Releases](https://github.com/Navaja-Labs/TaskManager/releases). See [distribution documentation](docs/DISTRIBUTION.md).
+
+The application is read-only; process termination is not implemented. Initial packages are not code-signed or notarized. The project license remains undecided.
