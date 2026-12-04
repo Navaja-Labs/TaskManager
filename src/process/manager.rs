@@ -42,9 +42,13 @@ impl ProcessManager {
             .map(|(pid, process)| ProcessInfo {
                 pid: pid.as_u32(),
                 name: process.name().to_string_lossy().into_owned(),
-                executable_path: process.exe().map(|path| path.to_string_lossy().into_owned()),
+                executable_path: process
+                    .exe()
+                    .map(|path| path.to_string_lossy().into_owned()),
                 command_line: {
-                    let command = process.cmd().iter()
+                    let command = process
+                        .cmd()
+                        .iter()
                         .map(|part| part.to_string_lossy())
                         .collect::<Vec<_>>()
                         .join(" ");
@@ -62,7 +66,9 @@ impl ProcessManager {
     /// Returns the latest system-wide metrics without triggering another sample.
     pub fn system_snapshot(&self) -> SystemSnapshot {
         SystemSnapshot {
-            cpu_usage_percent: self.cpu_sample_ready.then_some(self.system.global_cpu_usage()),
+            cpu_usage_percent: self
+                .cpu_sample_ready
+                .then_some(self.system.global_cpu_usage()),
             total_memory_bytes: self.system.total_memory(),
             used_memory_bytes: self.system.used_memory(),
             uptime_seconds: System::uptime(),
