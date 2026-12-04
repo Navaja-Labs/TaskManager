@@ -1,46 +1,37 @@
 # Roadmap / Hoja de ruta
 
-This roadmap describes intentions, not completed features. / Esta hoja de ruta describe objetivos, no funciones ya implementadas.
+This roadmap lists goals, not implemented features. / Esta hoja de ruta enumera objetivos, no funciones implementadas.
 
-## Phase 0 — Project foundation / Fase 0 — Fundamentos
+## Phase 0 — Foundation / Fase 0 — Fundamentos
+- [x] Repository and initial documentation / Repositorio y documentación inicial.
+- [x] Goals, scope, and safety principles / Objetivos, alcance y principios de seguridad.
+- [ ] Select GUI toolkit / Elegir biblioteca gráfica.
+- [ ] Define license and release policy / Definir licencia y política de lanzamientos.
 
-- [x] Establish repository and initial documentation. / Crear el repositorio y la documentación inicial.
-- [x] Define goals, scope, and safety principles. / Definir objetivos, alcance y principios de seguridad.
-- [ ] Select and document the GUI toolkit. / Elegir y documentar la biblioteca gráfica.
-- [ ] Define license and release policy. / Definir la licencia y la política de lanzamientos.
+## Phase 1 — Linux prototype / Fase 1 — Prototipo Linux
+- [ ] Rust project and CI / Proyecto Rust y CI.
+- [ ] Basic application shell / Estructura básica de la aplicación.
+- [ ] Process list and metadata / Lista y metadatos de procesos.
+- [ ] CPU and memory metrics / Métricas de CPU y memoria.
+- [ ] Sorting and filtering / Ordenamiento y filtros.
+- [ ] Handle inaccessible or disappearing processes / Gestionar procesos inaccesibles o que desaparezcan.
 
-## Phase 1 — Linux prototype / Fase 1 — Prototipo para Linux
+## Phase 2 — Process actions / Fase 2 — Acciones
+- [ ] Explicit process termination controls / Controles explícitos para finalizar procesos.
+- [ ] Explain permission errors and results / Explicar errores de permisos y resultados.
+- [ ] Confirm disruptive actions / Confirmar acciones disruptivas.
+- [ ] Conservative refresh settings / Ajustes conservadores de actualización.
+- [ ] Keyboard navigation / Navegación por teclado.
 
-- [ ] Create Rust project and CI checks. / Crear el proyecto Rust y verificaciones de CI.
-- [ ] Build the basic application shell. / Crear la estructura básica de la aplicación.
-- [ ] Read and display process metadata. / Leer y mostrar información de procesos.
-- [ ] Show CPU and memory metrics where available. / Mostrar métricas de CPU y memoria cuando estén disponibles.
-- [ ] Add sorting and text filtering. / Añadir ordenamiento y filtros de texto.
-- [ ] Handle inaccessible or disappearing processes. / Gestionar procesos inaccesibles o que desaparezcan.
+## Phase 3 — System overview / Fase 3 — Resumen
+- [ ] CPU and memory summary / Resumen de CPU y memoria.
+- [ ] Evaluate additional metrics / Evaluar métricas adicionales.
+- [ ] Measure idle and active resource use / Medir consumo en reposo y uso.
 
-## Phase 2 — Process actions / Fase 2 — Acciones sobre procesos
+## Phase 4 — Portability / Fase 4 — Portabilidad
+- [ ] Evaluate Windows and macOS backends / Evaluar implementaciones para Windows y macOS.
+- [ ] Document platform differences / Documentar diferencias entre plataformas.
+- [ ] Packaging and release automation / Empaquetado y automatización de lanzamientos.
+- [ ] User and developer guides / Guías para usuarios y desarrolladores.
 
-- [ ] Add explicit process termination controls. / Añadir controles explícitos para finalizar procesos.
-- [ ] Explain permission errors and action results. / Explicar errores de permisos y resultados de las acciones.
-- [ ] Confirm disruptive actions. / Confirmar las acciones que puedan interrumpir procesos.
-- [ ] Add conservative refresh settings. / Añadir ajustes de actualización conservadores.
-- [ ] Add keyboard navigation and accessible states. / Añadir navegación por teclado y estados accesibles.
-
-## Phase 3 — System overview / Fase 3 — Resumen del sistema
-
-- [ ] Add concise CPU and memory summaries. / Añadir resúmenes compactos de CPU y memoria.
-- [ ] Evaluate additional metrics carefully. / Evaluar otras métricas con cuidado.
-- [ ] Measure idle and active resource usage. / Medir el consumo en reposo y durante el uso.
-
-## Phase 4 — Portability and releases / Fase 4 — Portabilidad y lanzamientos
-
-- [ ] Evaluate Windows and macOS backends. / Evaluar implementaciones para Windows y macOS.
-- [ ] Document platform-specific differences. / Documentar diferencias entre plataformas.
-- [ ] Add packaging and release automation. / Añadir empaquetado y automatización de lanzamientos.
-- [ ] Publish user and developer guides. / Publicar guías para usuarios y desarrolladores.
-
-## Guiding principle / Principio rector
-
-Correctness, safety, and low resource usage take priority over feature count and visual effects.
-
-La corrección, la seguridad y el bajo consumo de recursos tienen prioridad sobre la cantidad de funciones y los efectos visuales.
+**Principle / Principio:** Correctness, safety, and low resource use come before feature count and visual effects. / La corrección, la seguridad y el bajo consumo tienen prioridad sobre la cantidad de funciones y los efectos visuales.
