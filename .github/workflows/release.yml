@@ -59,13 +59,15 @@ jobs:
           install -Dm644 packaging/linux/navaja-task-manager.desktop dist/linux/navaja-task-manager/share/applications/navaja-task-manager.desktop
           tar -C dist/linux -czf dist/navaja-task-manager-linux-x86_64.tar.gz navaja-task-manager
 
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ ! "$VERSION" =~ ^[0-9] ]]; then VERSION="0.1.0"; fi
           PKG="dist/deb-root"
           install -Dm755 "$BIN" "$PKG/usr/bin/navaja-task-manager"
           install -Dm644 packaging/linux/navaja-task-manager.desktop "$PKG/usr/share/applications/navaja-task-manager.desktop"
           install -d "$PKG/DEBIAN"
-          cat > "$PKG/DEBIAN/control" <<'EOF'
+          cat > "$PKG/DEBIAN/control" <<EOF
           Package: navaja-task-manager
-          Version: ${GITHUB_REF_NAME#v}
+          Version: $VERSION
           Section: utils
           Priority: optional
           Architecture: amd64
@@ -88,10 +90,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ ! "$VERSION" =~ ^[0-9] ]]; then VERSION="0.1.0"; fi
           APP="dist/Navaja Task Manager.app"
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
           install -m755 "target/${{ matrix.target }}/release/navaja-task-manager" "$APP/Contents/MacOS/navaja-task-manager"
-          cat > "$APP/Contents/Info.plist" <<'EOF'
+          cat > "$APP/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
@@ -100,7 +104,7 @@ jobs:
             <key>CFBundleIdentifier</key><string>labs.navaja.taskmanager</string>
             <key>CFBundleExecutable</key><string>navaja-task-manager</string>
             <key>CFBundlePackageType</key><string>APPL</string>
-            <key>CFBundleVersion</key><string>${GITHUB_REF_NAME#v}</string>
+            <key>CFBundleVersion</key><string>$VERSION</string>
           </dict></plist>
           EOF
           tar -czf dist/navaja-task-manager-macos-aarch64.tar.gz -C dist "Navaja Task Manager.app"
