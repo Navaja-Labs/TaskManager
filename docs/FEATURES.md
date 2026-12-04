@@ -1,42 +1,44 @@
-# Product Scope
+# Product Scope / Alcance del producto
 
-## Intended core features
+## Intended core features / Funciones principales previstas
 
-The following capabilities define the intended direction. They are planned, not implemented.
+The following capabilities are planned, not implemented. / Las siguientes capacidades están planeadas, no implementadas.
 
-### Process management
+### Process management / Gestión de procesos
 
-- List running processes.
-- Display process ID and process name.
-- Display CPU and memory usage when available.
-- Sort by process name, CPU use, or memory use.
-- Filter processes by name or PID.
-- Select a process and request a supported termination action.
+- List running processes. / Listar procesos activos.
+- Display process ID and name. / Mostrar PID y nombre.
+- Display CPU and memory usage when available. / Mostrar uso de CPU y memoria cuando esté disponible.
+- Sort by name, CPU, or memory. / Ordenar por nombre, CPU o memoria.
+- Filter by name or PID. / Filtrar por nombre o PID.
+- Request a supported termination action. / Solicitar una acción de finalización compatible.
 
-### System overview
+### System overview / Resumen del sistema
 
-- Provide a compact CPU and memory summary.
-- Distinguish unavailable metrics from zero values.
-- Keep the overview focused on information useful for process management.
+- Provide a compact CPU and memory summary. / Mostrar un resumen compacto de CPU y memoria.
+- Distinguish unavailable metrics from zero values. / Diferenciar métricas no disponibles de valores iguales a cero.
+- Keep the overview focused on task management. / Mantener el resumen enfocado en la gestión de tareas.
 
-### User experience
+### User experience / Experiencia de usuario
 
-- Minimal interface with clear hierarchy.
-- Low idle CPU and memory overhead.
-- Keyboard-friendly navigation.
-- Clear permission and error messages.
-- Conservative refresh behavior.
+- Minimal and clear interface. / Interfaz minimalista y clara.
+- Low idle CPU and memory overhead. / Bajo consumo de CPU y memoria en reposo.
+- Keyboard-friendly navigation. / Navegación cómoda mediante teclado.
+- Clear permission and error messages. / Mensajes claros de permisos y errores.
+- Conservative refresh behavior. / Actualización conservadora.
 
-## Non-goals
+## Non-goals / Fuera del alcance
 
-The project is not intended to become:
+The project is not intended to become: / El proyecto no pretende convertirse en:
 
-- A full system monitoring suite with dozens of charts.
-- A service manager or startup-application manager.
-- A process debugger or profiler.
-- An automatic process killer or optimizer.
-- A tool that silently changes system settings.
+- A full system-monitoring suite. / Una suite completa de monitorización.
+- A service or startup-application manager. / Un administrador de servicios o aplicaciones de inicio.
+- A process debugger or profiler. / Un depurador o perfilador de procesos.
+- An automatic process killer or optimizer. / Un finalizador automático u optimizador de procesos.
+- A tool that silently changes system settings. / Una herramienta que modifique ajustes del sistema sin avisar.
 
-## Safety expectations
+## Safety expectations / Principios de seguridad
 
-Process termination can cause data loss or interrupt system services. The application should never terminate processes automatically. User-triggered actions must identify the selected process and explain the outcome. Elevated privileges should not be requested globally just to display process information.
+Process termination can cause data loss or interrupt system services. The application must never terminate processes automatically. User-triggered actions must identify the selected process and explain the result. Elevated privileges should not be required globally just to display process information.
+
+Finalizar procesos puede provocar pérdida de datos o interrumpir servicios del sistema. La aplicación nunca debe finalizar procesos automáticamente. Las acciones iniciadas por el usuario deben identificar el proceso seleccionado y explicar el resultado. No se deben solicitar privilegios elevados globales únicamente para mostrar información.
