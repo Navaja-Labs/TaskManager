@@ -23,8 +23,8 @@ enum Message {
 pub fn run() -> iced::Result {
     NavajaApp::run(Settings {
         window: iced::window::Settings {
-            size: iced::Size::new(1120.0, 760.0),
-            min_size: Some(iced::Size::new(820.0, 560.0)),
+            size: (1120, 760).into(),
+            min_size: Some((820, 560).into()),
             ..iced::window::Settings::default()
         },
         ..Settings::default()
