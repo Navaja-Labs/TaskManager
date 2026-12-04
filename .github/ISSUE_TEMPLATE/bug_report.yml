@@ -1,42 +1,42 @@
-name: Bug report
-description: Report a reproducible problem.
+name: Bug report / Reporte de error
+description: Report a reproducible problem / Reporta un problema reproducible
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "Before submitting, check whether the issue has already been reported. Do not include secrets or personal information."
+      value: "English / Español: Check for duplicates first. Do not include secrets or personal information. / Revisa primero si ya existe un reporte. No incluyas secretos ni información personal."
   - type: textarea
     id: summary
     attributes:
-      label: Description
-      description: What happened?
+      label: Description / Descripción
+      description: What happened? / ¿Qué ocurrió?
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps to reproduce / Pasos para reproducir
       placeholder: "1. ...\n2. ..."
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: Expected behavior / Comportamiento esperado
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: Environment
-      description: OS, version/commit, hardware if relevant.
+      label: Environment / Entorno
+      description: OS, version or commit, hardware if relevant. / Sistema operativo, versión o commit y hardware si es relevante.
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs or screenshots
-      description: Remove usernames, tokens, hostnames, and other private information.
+      label: Logs or screenshots / Registros o capturas
+      description: Remove private information. / Elimina la información privada.
     validations:
       required: false
