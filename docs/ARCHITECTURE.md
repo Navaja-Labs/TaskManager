@@ -1,71 +1,75 @@
-# Architecture
+# Architecture / Arquitectura
 
-## Status
+## Status / Estado
 
-This is a proposed architecture for the initial design. It is not a description of implemented code. The exact module layout and GUI toolkit will be decided before implementation.
+**English:** This is a proposed architecture, not implemented code. The module layout and GUI toolkit will be decided before implementation.
 
-## High-level design
+**Español:** Esta es una arquitectura propuesta, no código implementado. La estructura de módulos y la biblioteca gráfica se decidirán antes de programar.
 
-The application should separate operating-system access, application state, and presentation:
+## High-level design / Diseño general
 
 ```text
 ┌──────────────────────────────┐
-│          User Interface      │
+│ User Interface / Interfaz    │
 │ process table · controls     │
-└──────────────┬───────────────┘
-               │ actions / view state
-┌──────────────▼───────────────┐
-│       Application Layer      │
-│ filtering · sorting · state  │
-│ refresh coordination        │
-└──────────────┬───────────────┘
-               │ domain interfaces
-┌──────────────▼───────────────┐
-│       System Information     │
-│ process snapshots · metrics │
-│ platform-specific actions   │
 └──────────────┬───────────────┘
                │
 ┌──────────────▼───────────────┐
-│      Operating System       │
+│ Application Layer / Aplicación│
+│ filtering · sorting · state  │
+│ refresh coordination         │
+└──────────────┬───────────────┘
+               │
+┌──────────────▼───────────────┐
+│ System Information           │
+│ Información del sistema      │
+│ process snapshots · metrics │
+└──────────────┬───────────────┘
+               │
+┌──────────────▼───────────────┐
+│ Operating System / SO        │
 └──────────────────────────────┘
 ```
 
-## Design boundaries
+## Design boundaries / Separación de responsabilidades
 
-### System information layer
+### System information layer / Capa de información del sistema
 
-- Collect process identifiers, names, resource metrics, and supported metadata.
-- Normalize platform-specific data into application-owned types.
-- Treat missing, restricted, or stale metrics as normal conditions.
-- Keep destructive operations explicit and separate from passive inspection.
+- Collect process IDs, names, resource metrics, and supported metadata. / Recopilar PID, nombres, métricas y metadatos disponibles.
+- Normalize platform-specific data into application-owned types. / Normalizar los datos de cada plataforma en tipos propios.
+- Treat missing, restricted, or stale metrics as normal conditions. / Tratar las métricas ausentes, restringidas o desactualizadas como situaciones normales.
+- Keep destructive operations separate from passive inspection. / Separar las acciones destructivas de la consulta de información.
 
-### Application layer
+### Application layer / Capa de aplicación
 
-- Own filtering, sorting, selection, and refresh state.
-- Avoid coupling domain logic to GUI widgets.
-- Ensure that a process disappearing between listing and an action is handled safely.
-- Coordinate refreshes so slow system calls do not freeze the interface.
+- Own filtering, sorting, selection, and refresh state. / Gestionar filtros, ordenamiento, selección y actualización.
+- Keep domain logic independent from GUI widgets. / Mantener la lógica independiente de los componentes gráficos.
+- Handle processes that disappear between listing and an action. / Gestionar procesos que desaparezcan entre su listado y una acción.
+- Coordinate slow system calls so they do not freeze the interface. / Coordinar llamadas lentas para que no bloqueen la interfaz.
 
-### User interface
+### User interface / Interfaz de usuario
 
-- Present a readable process list and essential controls.
-- Keep the default layout compact and restrained.
-- Avoid unnecessary animations and frequent redraws.
-- Clearly communicate permissions and action results.
+- Present a readable process list and essential controls. / Mostrar una lista legible de procesos y controles esenciales.
+- Keep the default layout compact. / Mantener una distribución compacta.
+- Avoid unnecessary animations and frequent redraws. / Evitar animaciones innecesarias y redibujados frecuentes.
+- Communicate permissions and action results clearly. / Comunicar claramente los permisos y resultados.
 
-## Resource-efficiency principles
+## Resource efficiency / Eficiencia de recursos
 
-- Prefer event-driven updates when practical.
-- Use a configurable, conservative refresh interval when polling is necessary.
-- Avoid spawning a worker per process or per UI frame.
-- Reuse system-information objects where supported by the chosen library.
-- Measure idle and active resource usage rather than assuming the app is lightweight.
+- Prefer event-driven updates when practical. / Preferir actualizaciones por eventos cuando sea posible.
+- Use a conservative configurable refresh interval when polling is needed. / Usar un intervalo de actualización configurable y conservador cuando sea necesario consultar periódicamente.
+- Avoid one worker per process or per UI frame. / Evitar crear un hilo por proceso o por fotograma de la interfaz.
+- Reuse system-information objects where supported. / Reutilizar objetos de información del sistema cuando la biblioteca lo permita.
+- Measure actual resource use. / Medir el consumo real.
 
-## Platform strategy
+## Platform strategy / Estrategia de plataformas
 
-Linux is the proposed first implementation target. Windows and macOS are longer-term portability goals, not current support guarantees. Platform-specific code should be isolated so it does not leak into the core application model.
+**English:** Linux is the proposed first target. Windows and macOS are future portability goals, not current support guarantees.
 
-## Technology decisions
+**Español:** Linux es el primer objetivo propuesto. Windows y macOS son objetivos futuros de portabilidad, no plataformas con soporte garantizado actualmente.
 
-Rust is the planned implementation language. A Rust GUI toolkit (Iced is one candidate) and a process-information library (such as sysinfo) remain subject to evaluation. No dependency should be considered final until the implementation phase documents the decision and its rationale.
+## Technology decisions / Decisiones tecnológicas
+
+Rust is the planned language. Iced is a GUI candidate, and sysinfo is being evaluated for process information. Neither dependency is final.
+
+Rust es el lenguaje previsto. Iced es una alternativa para la interfaz y sysinfo está en evaluación para obtener información de procesos. Ninguna dependencia es definitiva.
