@@ -5,47 +5,50 @@
 Administrador de tareas de escritorio, ligero y diseñado para ofrecer una vista clara de los procesos y sus recursos, sin convertirse en una suite de monitorización pesada.
 
 > [!IMPORTANT]
-> **Estado: planificación y documentación.** El repositorio todavía no contiene una aplicación ejecutable ni código Rust. Todas las funciones descritas son objetivos, no características disponibles.
+> **Estado: primera base del núcleo implementada.** El repositorio ya contiene un proyecto Rust inicial, un listado de procesos por terminal y pruebas para el filtrado y el ordenamiento. La interfaz gráfica todavía no está implementada.
 
 ## Objetivo
 
 Crear una herramienta rápida, clara y eficiente para consultar los procesos del sistema y gestionarlos de forma consciente. La prioridad es ofrecer lo esencial con bajo consumo de CPU y memoria, incluso cuando la aplicación permanece abierta en segundo plano.
 
+## Estado de implementación
+
+| Componente | Estado |
+|---|---|
+| Proyecto Cargo y estructura Rust | Implementado |
+| Captura de procesos mediante sysinfo | Implementación inicial |
+| Modelo normalizado de proceso | Implementado |
+| Búsqueda por nombre y PID | Implementado y probado |
+| Ordenamiento por nombre, PID, CPU y memoria | Implementado y probado |
+| Listado inicial por terminal | Implementado como herramienta temporal |
+| Interfaz gráfica | Pendiente |
+| Resumen general de CPU y memoria | Pendiente |
+| Acciones de finalización de procesos | Pendiente |
+| Pruebas en Windows y macOS | Pendiente |
+
 ## Principios
 
-- **Ligero:** minimizar el consumo de RAM y CPU, especialmente en reposo.
+- **Ligero:** minimizar el uso de RAM y CPU, especialmente en reposo.
 - **Claro:** mostrar información útil sin saturar la interfaz.
 - **Seguro:** ninguna acción destructiva se ejecutará automáticamente.
 - **Nativo:** respetar las particularidades y permisos de cada sistema operativo.
 - **Mantenible:** separar interfaz, lógica de aplicación y acceso al sistema.
 - **Accesible:** navegación por teclado y mensajes de error comprensibles.
 
-## Funciones previstas
+## Tecnologías actuales
 
-| Área | Funcionalidad | Estado |
-|---|---|---|
-| Procesos | Lista con PID, nombre y metadatos disponibles | Planeada |
-| Recursos | Uso de CPU y memoria por proceso | Planeada |
-| Organización | Búsqueda, filtros y ordenamiento | Planeada |
-| Gestión | Solicitar la finalización de un proceso seleccionado | Planeada |
-| Resumen | Información general de CPU y memoria | Planeada |
-| Experiencia | Interfaz compacta y navegación por teclado | Planeada |
-| Plataformas | Linux primero; Windows y macOS después | Planeada |
+- **Rust:** lenguaje principal.
+- **Cargo:** gestión del proyecto y dependencias.
+- **sysinfo 0.33:** consulta inicial de procesos y métricas.
+- **Interfaz gráfica:** todavía por decidir. Iced continúa siendo una opción candidata, no una decisión definitiva.
 
-Las métricas pueden variar según el sistema operativo y los permisos. Los datos no disponibles deberán identificarse como tales, nunca mostrarse como si fueran cero.
-
-## Tecnologías en evaluación
-
-- **Lenguaje:** Rust.
-- **Interfaz gráfica:** Iced es una opción candidata; todavía no se ha decidido.
-- **Información de procesos:** se evalúa sysinfo u otra alternativa adecuada.
-- **Configuración:** se elegirá un formato sencillo cuando existan ajustes reales que guardar.
-
-Ninguna dependencia será definitiva hasta documentar su función, licencia, compatibilidad, mantenimiento e impacto en el consumo.
+Las dependencias se mantendrán bajo revisión de licencia, mantenimiento, compatibilidad e impacto en el consumo.
 
 ## Rendimiento y eficiencia
 
-El bajo consumo no se dará por hecho: se medirá. El diseño buscará evitar consultas demasiado frecuentes, reutilizar datos cuando sea posible, mantener acotado el trabajo en segundo plano, evitar bloqueos de la interfaz y medir CPU y memoria tanto en reposo como durante la actividad.
+El bajo consumo no se dará por hecho: se medirá. El diseño buscará evitar consultas demasiado frecuentes, reutilizar datos cuando sea posible, mantener acotado el trabajo en segundo plano y medir CPU y memoria tanto en reposo como durante la actividad.
+
+La primera implementación deja el intervalo de actualización bajo control del llamador. La futura interfaz deberá usar una frecuencia conservadora y no consultar procesos en cada fotograma.
 
 ## Seguridad al gestionar procesos
 
@@ -57,9 +60,11 @@ Finalizar un proceso puede provocar pérdida de trabajo o interrumpir servicios.
 - No se solicitarán privilegios elevados para consultar información básica.
 - Los errores se comunicarán claramente.
 
+La finalización de procesos todavía no está implementada.
+
 ## Plataformas
 
-**Primera etapa: Linux.** El diseño buscará facilitar la portabilidad, pero Windows y macOS no se considerarán compatibles hasta contar con implementaciones y pruebas reales.
+**Primera etapa: Linux.** La biblioteca de consulta usa una dependencia multiplataforma, pero eso por sí solo no acredita compatibilidad completa. Windows y macOS se declararán compatibles cuando existan pruebas reales en esas plataformas.
 
 ## Documentación
 
@@ -72,13 +77,28 @@ Finalizar un proceso puede provocar pérdida de trabajo o interrumpir servicios.
 - [Política de seguridad](SECURITY.md)
 - [Soporte](SUPPORT.md)
 
-## Desarrollo
+## Compilar y ejecutar
 
-Todavía no existe un proyecto Cargo, por lo que no hay comandos válidos para compilar o ejecutar la aplicación. Las instrucciones se añadirán con la primera implementación.
+Se requiere una instalación de Rust y Cargo.
+
+```bash
+cargo check
+cargo test
+cargo run
+```
+
+El comando `cargo run` muestra hasta 30 procesos en la terminal. Es una herramienta temporal de desarrollo; no es la interfaz final.
+
+Para comprobar formato y advertencias:
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+```
 
 ## Contribuir
 
-Se aceptan propuestas, revisiones de documentación y conversaciones sobre el diseño. Antes de enviar cambios, consulta [CONTRIBUTING.md](CONTRIBUTING.md).
+Se aceptan propuestas, revisiones y contribuciones. Antes de enviar cambios, consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
@@ -88,73 +108,71 @@ La licencia está pendiente de decisión. Hasta que se incorpore un archivo de l
 
 # English
 
-A lightweight desktop task manager planned in Rust. It aims to provide a clear view of running processes and resource usage without becoming a heavy monitoring suite.
+A lightweight desktop task manager designed to provide a clear view of running processes and resource usage without becoming a heavy monitoring suite.
 
 > [!IMPORTANT]
-> **Status: planning and documentation.** This repository does not yet contain an executable application or Rust source code. All features below are goals, not available functionality.
+> **Status: initial core foundation implemented.** The repository now contains a Rust project, a terminal-based process listing, and tests for filtering and sorting. The graphical interface has not been implemented yet.
 
 ## Purpose
 
 Build a fast, clear, resource-conscious tool for inspecting and deliberately managing system processes. The priority is essential functionality with low CPU and memory use, including while idle.
+
+## Implementation status
+
+| Component | Status |
+|---|---|
+| Cargo project and Rust structure | Implemented |
+| Process collection through sysinfo | Initial implementation |
+| Normalized process model | Implemented |
+| Search by name and PID | Implemented and tested |
+| Sorting by name, PID, CPU, and memory | Implemented and tested |
+| Initial terminal listing | Implemented as a temporary development tool |
+| Graphical interface | Pending |
+| System-wide CPU and memory overview | Pending |
+| Process termination actions | Pending |
+| Windows and macOS testing | Pending |
 
 ## Principles
 
 - **Lightweight:** minimize RAM and CPU use, especially while idle.
 - **Clear:** show useful information without clutter.
 - **Safe:** destructive actions must never happen automatically.
-- **Native:** respect operating-system behavior and permissions.
-- **Maintainable:** separate the UI, application logic, and system access.
+- **Native:** respect each operating system's behavior and permissions.
+- **Maintainable:** separate the UI, application logic, and system integration.
 - **Accessible:** support keyboard navigation and understandable errors.
 
-## Planned features
+## Current technology
 
-| Area | Capability | Status |
-|---|---|---|
-| Processes | List with PID, name, and available metadata | Planned |
-| Resources | Per-process CPU and memory usage | Planned |
-| Organization | Search, filtering, and sorting | Planned |
-| Management | Request termination of a selected process | Planned |
-| Overview | General CPU and memory information | Planned |
-| Experience | Compact UI and keyboard navigation | Planned |
-| Platforms | Linux first; Windows and macOS later | Planned |
+- **Rust:** primary language.
+- **Cargo:** project and dependency management.
+- **sysinfo 0.33:** initial process and metric collection.
+- **Graphical interface:** not selected yet. Iced remains a candidate, not a final decision.
 
-Metrics may vary by operating system and permissions. Unavailable data must be identified as unavailable, never presented as zero.
+Dependencies will be reviewed for licensing, maintenance, compatibility, and resource impact.
 
-## Technologies under evaluation
+## Build and run
 
-Rust is the planned language. Iced is a GUI candidate, while sysinfo or another suitable library is being evaluated for process information. A configuration format will be selected when persistent settings are needed. Dependencies will be reviewed for purpose, license, compatibility, maintenance, and resource impact before adoption.
+Install Rust and Cargo, then run:
 
-## Performance and efficiency
+```bash
+cargo check
+cargo test
+cargo run
+```
 
-Low resource usage will be measured, not assumed. The design will avoid excessive polling, reuse data where practical, bound background work, keep system calls from blocking the UI, and measure CPU and memory use while idle and active.
+The `cargo run` command prints up to 30 processes in the terminal. This is a temporary development tool, not the final UI.
 
-## Process-management safety
+Run formatting and lint checks with:
 
-The application will never terminate processes automatically. It will identify the selected process, confirm disruptive actions, respect user permissions, avoid requiring elevated privileges for basic inspection, and clearly report errors.
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+```
 
-## Platforms
+## Safety and platforms
 
-**First target: Linux.** Windows and macOS will not be considered supported until real platform implementations and tests exist.
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Features and scope](docs/FEATURES.md)
-- [Development guide](docs/DEVELOPMENT.md)
-- [Roadmap](ROADMAP.md)
-- [Contributing](CONTRIBUTING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Security policy](SECURITY.md)
-- [Support](SUPPORT.md)
-
-## Development
-
-There is no Cargo project yet, so no valid build or run commands are available. Instructions will be added with the first implementation.
-
-## Contributing
-
-Design proposals, documentation improvements, and discussion are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md).
+Process termination is not implemented. When added, it must require an explicit user request and confirmation. Linux is the first target. A cross-platform dependency alone does not establish full platform support; Windows and macOS require real testing.
 
 ## License
 
-The license has not yet been selected. Until a license file is added, do not assume the project may be reused, modified, or redistributed under an open-source license.
+The license is still undecided. Until a license file is added, no open-source reuse, modification, or redistribution rights should be assumed.
