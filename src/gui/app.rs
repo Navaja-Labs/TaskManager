@@ -3,9 +3,7 @@ use std::time::Duration;
 use iced::widget::{
     button, column, container, progress_bar, row, scrollable, svg, text, text_input,
 };
-use iced::{
-    executor, time, Application, Command, Element, Length, Settings, Subscription, Theme,
-};
+use iced::{executor, time, Application, Command, Element, Length, Settings, Subscription, Theme};
 
 use crate::application::ApplicationState;
 use crate::formatting::{format_bytes, format_percent};
@@ -136,11 +134,14 @@ impl Application for NavajaApp {
         let metrics = metrics_view(snapshot);
 
         let search_bar = row![
-            text_input("Buscar procesos por nombre, PID, ejecutable o comando…", &self.search)
-                .on_input(Message::SearchChanged)
-                .padding([11, 13])
-                .size(14)
-                .width(Length::Fill),
+            text_input(
+                "Buscar procesos por nombre, PID, ejecutable o comando…",
+                &self.search
+            )
+            .on_input(Message::SearchChanged)
+            .padding([11, 13])
+            .size(14)
+            .width(Length::Fill),
             button(text("Limpiar").size(12))
                 .padding([10, 13])
                 .on_press(Message::ClearSearch),
@@ -168,14 +169,18 @@ impl Application for NavajaApp {
             sort_button("NOMBRE", SortKey::Name, self.sort_key, self.sort_direction),
             sort_button("PID", SortKey::Pid, self.sort_key, self.sort_direction),
             sort_button("CPU", SortKey::Cpu, self.sort_key, self.sort_direction),
-            sort_button("MEMORIA", SortKey::Memory, self.sort_key, self.sort_direction),
+            sort_button(
+                "MEMORIA",
+                SortKey::Memory,
+                self.sort_key,
+                self.sort_direction
+            ),
         ]
         .spacing(6);
 
         let mut process_list = column![].spacing(5);
         for process in &visible {
-            process_list =
-                process_list.push(process_row(process, self.selected_pid, snapshot));
+            process_list = process_list.push(process_row(process, self.selected_pid, snapshot));
         }
 
         if visible.is_empty() {
@@ -249,12 +254,7 @@ fn metrics_view(snapshot: Option<&SystemSnapshot>) -> Element<'static, Message> 
             snapshot.memory_usage_percent().unwrap_or(0.0),
             format_uptime(snapshot.uptime_seconds),
         ),
-        None => (
-            String::from("—"),
-            String::from("—"),
-            0.0,
-            String::from("—"),
-        ),
+        None => (String::from("—"), String::from("—"), 0.0, String::from("—")),
     };
 
     row![
@@ -265,7 +265,12 @@ fn metrics_view(snapshot: Option<&SystemSnapshot>) -> Element<'static, Message> 
             Some(memory_percent),
             "Memoria física utilizada"
         ),
-        metric_card("TIEMPO ACTIVO", uptime_value, None, "Tiempo desde el inicio del sistema"),
+        metric_card(
+            "TIEMPO ACTIVO",
+            uptime_value,
+            None,
+            "Tiempo desde el inicio del sistema"
+        ),
     ]
     .spacing(12)
     .width(Length::Fill)
@@ -328,9 +333,7 @@ fn process_row<'a>(
     };
     let memory_share = snapshot
         .filter(|system| system.total_memory_bytes > 0)
-        .map(|system| {
-            process.memory_bytes as f64 / system.total_memory_bytes as f64 * 100.0
-        })
+        .map(|system| process.memory_bytes as f64 / system.total_memory_bytes as f64 * 100.0)
         .map(|value| format!("{value:.1}% de RAM"))
         .unwrap_or_else(|| String::from("—"));
 
@@ -341,7 +344,12 @@ fn process_row<'a>(
             text(marker).size(10),
             column![
                 text(name).size(13),
-                text(format!("PID {} · {}", process.pid, process.status.as_deref().unwrap_or("Desconocido"))).size(10),
+                text(format!(
+                    "PID {} · {}",
+                    process.pid,
+                    process.status.as_deref().unwrap_or("Desconocido")
+                ))
+                .size(10),
             ]
             .spacing(3)
             .width(Length::Fill),
@@ -407,7 +415,13 @@ fn details_view(
                 detail_line("Memoria", format_bytes(process.memory_bytes)),
                 detail_line("Porcentaje de RAM", memory_percent),
                 detail_group("INFORMACIÓN DEL PROCESO"),
-                detail_line("Estado", process.status.clone().unwrap_or_else(|| "Desconocido".into())),
+                detail_line(
+                    "Estado",
+                    process
+                        .status
+                        .clone()
+                        .unwrap_or_else(|| "Desconocido".into())
+                ),
                 detail_line("PID del proceso padre", parent),
                 detail_line("Inicio", started),
                 detail_group("EJECUCIÓN"),
