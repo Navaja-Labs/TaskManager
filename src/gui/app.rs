@@ -16,9 +16,9 @@ const REFRESH_INTERVAL: Duration = Duration::from_secs(2);
 
 #[derive(Debug, Clone)]
 enum Message {
-    Actualizar,
+    Refresh,
     SearchChanged(String),
-    LimpiarSearch,
+    ClearSearch,
     SelectProcess(u32),
     SortBy(SortKey),
 }
@@ -74,12 +74,12 @@ impl Application for NavajaApp {
 
     fn update(&mut self, message: Message) -> Command<Message> {
         match message {
-            Message::Actualizar => self.state.refresh(),
+            Message::Refresh => self.state.refresh(),
             Message::SearchChanged(value) => {
                 self.search = value;
                 self.state.set_query(self.search.clone());
             }
-            Message::LimpiarSearch => {
+            Message::ClearSearch => {
                 self.search.clear();
                 self.state.set_query(String::new());
             }
@@ -102,7 +102,7 @@ impl Application for NavajaApp {
     }
 
     fn subscription(&self) -> Subscription<Message> {
-        time::every(REFRESH_INTERVAL).map(|_| Message::Actualizar)
+        time::every(REFRESH_INTERVAL).map(|_| Message::Refresh)
     }
 
     fn view(&self) -> Element<'_, Message> {
@@ -127,9 +127,9 @@ impl Application for NavajaApp {
             ]
             .spacing(3),
             iced::widget::Space::with_width(Length::Fill),
-            button(text("↻  Actualizar").size(13))
+            button(text("↻  Refresh").size(13))
                 .padding([10, 16])
-                .on_press(Message::Actualizar),
+                .on_press(Message::Refresh),
         ]
         .align_items(iced::Alignment::Center);
 
@@ -143,7 +143,7 @@ impl Application for NavajaApp {
                 .width(Length::Fill),
             button(text("Limpiar").size(12))
                 .padding([10, 13])
-                .on_press(Message::LimpiarSearch),
+                .on_press(Message::ClearSearch),
         ]
         .spacing(8)
         .align_items(iced::Alignment::Center);
@@ -168,7 +168,7 @@ impl Application for NavajaApp {
             sort_button("NOMBRE", SortKey::Name, self.sort_key, self.sort_direction),
             sort_button("PID", SortKey::Pid, self.sort_key, self.sort_direction),
             sort_button("CPU", SortKey::Cpu, self.sort_key, self.sort_direction),
-            sort_button("MEMORIA", SortKey::Memoria, self.sort_key, self.sort_direction),
+            sort_button("MEMORIA", SortKey::Memory, self.sort_key, self.sort_direction),
         ]
         .spacing(6);
 
@@ -244,7 +244,7 @@ fn metrics_view(snapshot: Option<&SystemSnapshot>) -> Element<'static, Message> 
             format!(
                 "{} / {}",
                 format_bytes(snapshot.used_memory_bytes),
-                format_bytes(snapshot.en total_memory_bytes)
+                format_bytes(snapshot.total_memory_bytes)
             ),
             snapshot.memory_usage_percent().unwrap_or(0.0),
             format_uptime(snapshot.uptime_seconds),
@@ -327,9 +327,9 @@ fn process_row<'a>(
         process.name.clone()
     };
     let memory_share = snapshot
-        .filter(|system| system.en total_memory_bytes > 0)
+        .filter(|system| system.total_memory_bytes > 0)
         .map(|system| {
-            process.memory_bytes as f64 / system.en total_memory_bytes as f64 * 100.0
+            process.memory_bytes as f64 / system.total_memory_bytes as f64 * 100.0
         })
         .map(|value| format!("{value:.1}% de RAM"))
         .unwrap_or_else(|| String::from("—"));
@@ -386,14 +386,14 @@ fn details_view(
                 .unwrap_or_else(|| String::from("No disponible"));
             let started = process
                 .start_time_seconds
-                .map(|seconds| format!("{seconds} (Unix timestamp)"))
+                .map(|seconds| format!("{seconds} (marca de tiempo Unix)"))
                 .unwrap_or_else(|| String::from("No disponible"));
             let memory_percent = snapshot
-                .filter(|system| system.en total_memory_bytes > 0)
+                .filter(|system| system.total_memory_bytes > 0)
                 .map(|system| {
                     format!(
                         "{:.2}%",
-                        process.memory_bytes as f64 / system.en total_memory_bytes as f64 * 100.0
+                        process.memory_bytes as f64 / system.total_memory_bytes as f64 * 100.0
                     )
                 })
                 .unwrap_or_else(|| String::from("No disponible"));
@@ -401,11 +401,11 @@ fn details_view(
             column![
                 text("DETALLES DEL PROCESO").size(11),
                 text(process.name.clone()).size(20),
-                text(format!("Process ID · {}", process.pid)).size(11),
+                text(format!("ID del proceso · {}", process.pid)).size(11),
                 detail_group("USO DE RECURSOS"),
                 detail_line("Uso de CPU", format_percent(process.cpu_usage_percent)),
                 detail_line("Memoria", format_bytes(process.memory_bytes)),
-                detail_line("Share de RAM", memory_percent),
+                detail_line("Porcentaje de RAM", memory_percent),
                 detail_group("INFORMACIÓN DEL PROCESO"),
                 detail_line("Estado", process.status.clone().unwrap_or_else(|| "Desconocido".into())),
                 detail_line("PID del proceso padre", parent),
@@ -448,10 +448,10 @@ fn format_uptime(seconds: u64) -> String {
     let minutes = (seconds % 3_600) / 60;
 
     if days > 0 {
-        format!("{days}d {hours}h {minutes}m")
+        format!("{days} días, {hours} h y {minutes} min")
     } else if hours > 0 {
-        format!("{hours}h {minutes}m")
+        format!("{hours} h y {minutes} min")
     } else {
-        format!("{minutes}m")
+        format!("{minutes} min")
     }
 }
