@@ -43,7 +43,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y pkg-config libx11-dev libxkbcommon-dev libwayland-dev libasound2-dev
+          sudo apt-get install -y pkg-config libx11-dev libxrandr-dev libxi-dev libxcursor-dev libxinerama-dev libxfixes-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev
 
       - name: Build optimized executable
         run: cargo build --release --target ${{ matrix.target }}
