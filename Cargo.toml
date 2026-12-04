@@ -7,7 +7,7 @@ description = "A lightweight desktop task manager."
 publish = false
 
 [dependencies]
-iced = { version = "0.12.1", features = ["tokio"] }
+iced = { version = "0.12.1", features = ["tokio", "svg"] }
 sysinfo = "0.33"
 
 [profile.release]
