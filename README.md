@@ -60,3 +60,9 @@ cargo build --release
 La aplicación es de solo lectura. No termina procesos ni modifica configuraciones del sistema. Linux es la primera plataforma de validación; Windows y macOS requieren pruebas específicas antes de declarar compatibilidad completa.
 
 La licencia del proyecto sigue pendiente de decisión.
+
+## Desarrollo autónomo asistido
+
+El repositorio incluye [AGENTS.md](AGENTS.md) y [AUTONOMOUS_MODE.md](AUTONOMOUS_MODE.md), que establecen las instrucciones y límites para agentes de programación. Los agentes pueden realizar tareas técnicas rutinarias —analizar, corregir, implementar, refactorizar, probar y documentar— dentro de los permisos disponibles. Las acciones irreversibles, los cambios de permisos y la publicación o retirada de releases estables requieren autorización humana.
+
+Para solicitar trabajo a un agente compatible, utiliza la frase **MODO AUTÓNOMO** y describe el objetivo. El agente debe inspeccionar el estado actual, implementar lo que pueda, ejecutar las comprobaciones disponibles y comunicar los resultados reales. Esta frase es una convención de instrucciones; no inicia por sí sola procesos en segundo plano ni concede permisos adicionales.
