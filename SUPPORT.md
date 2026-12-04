@@ -1,33 +1,23 @@
 # Support / Soporte
 
 ## English
-
-Task Manager is in the planning stage. Features, installation instructions, and platform support may change as implementation begins.
-
-### Where to ask
+Task Manager is in the planning stage. Features, installation instructions, and platform support may change during implementation.
 
 - **Bugs:** use the bug report issue template.
-- **Feature proposals:** use the feature request template.
+- **Feature ideas:** use the feature request template.
 - **Questions:** use GitHub Discussions if enabled.
-- **Security concerns:** follow [SECURITY.md](SECURITY.md); do not report vulnerabilities publicly.
+- **Security:** follow [SECURITY.md](SECURITY.md); do not report vulnerabilities publicly.
 
-### What to include
-
-For technical questions, include your operating system, relevant application version or commit, steps already attempted, and a concise description of the expected result. Remove private information and secrets from logs.
+For technical questions, include your OS, relevant version or commit, steps attempted, and expected result. Remove private information and secrets from logs.
 
 ---
 
 ## Español
-
-Task Manager se encuentra en la etapa de planificación. Las funciones, instrucciones de instalación y plataformas compatibles pueden cambiar cuando comience la implementación.
-
-### Dónde solicitar ayuda
+Task Manager está en etapa de planificación. Las funciones, instrucciones de instalación y plataformas compatibles pueden cambiar durante la implementación.
 
 - **Errores:** utiliza la plantilla de reporte de errores.
-- **Propuestas de funciones:** utiliza la plantilla de solicitud de funciones.
+- **Ideas:** utiliza la plantilla de solicitud de funciones.
 - **Preguntas:** utiliza GitHub Discussions si está habilitado.
-- **Problemas de seguridad:** sigue las instrucciones de [SECURITY.md](SECURITY.md); no reportes vulnerabilidades públicamente.
+- **Seguridad:** sigue [SECURITY.md](SECURITY.md); no reportes vulnerabilidades públicamente.
 
-### Qué información incluir
-
-En consultas técnicas, incluye tu sistema operativo, versión de la aplicación o commit correspondiente, pasos que ya intentaste y una descripción breve del resultado esperado. Elimina información privada y secretos de los registros.
+En consultas técnicas, incluye tu sistema operativo, versión o commit, pasos que intentaste y resultado esperado. Elimina información privada y secretos de los registros.
