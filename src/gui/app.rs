@@ -1,7 +1,7 @@
 use std::time::Duration;
 
 use iced::widget::{
-    button, column, container, progress_bar, row, scrollable, text, text_input,
+    button, column, container, progress_bar, row, scrollable, svg, text, text_input,
 };
 use iced::{
     executor, time, Application, Command, Element, Length, Settings, Subscription, Theme,
@@ -16,9 +16,9 @@ const REFRESH_INTERVAL: Duration = Duration::from_secs(2);
 
 #[derive(Debug, Clone)]
 enum Message {
-    Refresh,
+    Actualizar,
     SearchChanged(String),
-    ClearSearch,
+    LimpiarSearch,
     SelectProcess(u32),
     SortBy(SortKey),
 }
@@ -65,7 +65,7 @@ impl Application for NavajaApp {
     }
 
     fn title(&self) -> String {
-        String::from("Navaja Task Manager")
+        String::from("Navaja Administrador de tareas")
     }
 
     fn theme(&self) -> Theme {
@@ -74,12 +74,12 @@ impl Application for NavajaApp {
 
     fn update(&mut self, message: Message) -> Command<Message> {
         match message {
-            Message::Refresh => self.state.refresh(),
+            Message::Actualizar => self.state.refresh(),
             Message::SearchChanged(value) => {
                 self.search = value;
                 self.state.set_query(self.search.clone());
             }
-            Message::ClearSearch => {
+            Message::LimpiarSearch => {
                 self.search.clear();
                 self.state.set_query(String::new());
             }
@@ -102,7 +102,7 @@ impl Application for NavajaApp {
     }
 
     fn subscription(&self) -> Subscription<Message> {
-        time::every(REFRESH_INTERVAL).map(|_| Message::Refresh)
+        time::every(REFRESH_INTERVAL).map(|_| Message::Actualizar)
     }
 
     fn view(&self) -> Element<'_, Message> {
@@ -112,40 +112,47 @@ impl Application for NavajaApp {
             .iter()
             .find(|process| Some(process.pid) == self.selected_pid);
 
+        let brand_mark = svg::Svg::new(svg::Handle::from_memory(
+            include_bytes!("../../assets/navaja-mark.svg").to_vec(),
+        ))
+        .width(Length::Fixed(48.0))
+        .height(Length::Fixed(48.0));
+
         let header = row![
+            brand_mark,
             column![
-                text("NAVAJA").size(13),
-                text("Task Manager").size(28),
-                text("System monitor and process explorer").size(13),
+                text("NAVAJA LABS").size(12),
+                text("Administrador de tareas").size(27),
+                text("Monitor del sistema y explorador de procesos").size(13),
             ]
             .spacing(3),
             iced::widget::Space::with_width(Length::Fill),
-            button(text("↻  Refresh").size(13))
+            button(text("↻  Actualizar").size(13))
                 .padding([10, 16])
-                .on_press(Message::Refresh),
+                .on_press(Message::Actualizar),
         ]
         .align_items(iced::Alignment::Center);
 
         let metrics = metrics_view(snapshot);
 
         let search_bar = row![
-            text_input("Search processes by name, PID, executable or command…", &self.search)
+            text_input("Buscar procesos por nombre, PID, ejecutable o comando…", &self.search)
                 .on_input(Message::SearchChanged)
                 .padding([11, 13])
                 .size(14)
                 .width(Length::Fill),
-            button(text("Clear").size(12))
+            button(text("Limpiar").size(12))
                 .padding([10, 13])
-                .on_press(Message::ClearSearch),
+                .on_press(Message::LimpiarSearch),
         ]
         .spacing(8)
         .align_items(iced::Alignment::Center);
 
         let process_header = row![
             column![
-                text("RUNNING PROCESSES").size(12),
+                text("PROCESOS EN EJECUCIÓN").size(12),
                 text(format!(
-                    "{} shown · {} total",
+                    "{} visibles · {} en total",
                     visible.len(),
                     self.state.process_count()
                 ))
@@ -153,15 +160,15 @@ impl Application for NavajaApp {
             ]
             .spacing(3),
             iced::widget::Space::with_width(Length::Fill),
-            text("Auto refresh · 2s").size(11),
+            text("Actualización automática · 2 s").size(11),
         ]
         .align_items(iced::Alignment::Center);
 
         let sorting = row![
-            sort_button("NAME", SortKey::Name, self.sort_key, self.sort_direction),
+            sort_button("NOMBRE", SortKey::Name, self.sort_key, self.sort_direction),
             sort_button("PID", SortKey::Pid, self.sort_key, self.sort_direction),
             sort_button("CPU", SortKey::Cpu, self.sort_key, self.sort_direction),
-            sort_button("MEMORY", SortKey::Memory, self.sort_key, self.sort_direction),
+            sort_button("MEMORIA", SortKey::Memoria, self.sort_key, self.sort_direction),
         ]
         .spacing(6);
 
@@ -173,14 +180,14 @@ impl Application for NavajaApp {
 
         if visible.is_empty() {
             let empty_message = if self.search.trim().is_empty() {
-                "No process information is available yet."
+                "Todavía no hay información de procesos."
             } else {
-                "No processes match your search."
+                "Ningún proceso coincide con la búsqueda."
             };
             process_list = process_list.push(
                 container(
                     column![
-                        text("Nothing to display").size(16),
+                        text("Nada que mostrar").size(16),
                         text(empty_message).size(12),
                     ]
                     .spacing(6),
@@ -207,7 +214,7 @@ impl Application for NavajaApp {
         let footer = row![
             text("Navaja Labs").size(11),
             iced::widget::Space::with_width(Length::Fill),
-            text("Read-only mode · No process controls").size(11),
+            text("Modo de solo lectura · Sin controles de procesos").size(11),
         ];
 
         let layout = column![
@@ -237,7 +244,7 @@ fn metrics_view(snapshot: Option<&SystemSnapshot>) -> Element<'static, Message> 
             format!(
                 "{} / {}",
                 format_bytes(snapshot.used_memory_bytes),
-                format_bytes(snapshot.total_memory_bytes)
+                format_bytes(snapshot.en total_memory_bytes)
             ),
             snapshot.memory_usage_percent().unwrap_or(0.0),
             format_uptime(snapshot.uptime_seconds),
@@ -251,14 +258,14 @@ fn metrics_view(snapshot: Option<&SystemSnapshot>) -> Element<'static, Message> 
     };
 
     row![
-        metric_card("PROCESSOR", cpu_value, None, "Global CPU usage"),
+        metric_card("PROCESADOR", cpu_value, None, "Uso global de CPU"),
         metric_card(
-            "MEMORY",
+            "MEMORIA",
             memory_value,
             Some(memory_percent),
-            "Physical memory in use"
+            "Memoria física utilizada"
         ),
-        metric_card("UPTIME", uptime_value, None, "Time since system boot"),
+        metric_card("TIEMPO ACTIVO", uptime_value, None, "Tiempo desde el inicio del sistema"),
     ]
     .spacing(12)
     .width(Length::Fill)
@@ -315,16 +322,16 @@ fn process_row<'a>(
 ) -> iced::widget::Button<'a, Message> {
     let is_selected = selected_pid == Some(process.pid);
     let name = if process.name.is_empty() {
-        String::from("(unnamed process)")
+        String::from("(proceso sin nombre)")
     } else {
         process.name.clone()
     };
     let memory_share = snapshot
-        .filter(|system| system.total_memory_bytes > 0)
+        .filter(|system| system.en total_memory_bytes > 0)
         .map(|system| {
-            process.memory_bytes as f64 / system.total_memory_bytes as f64 * 100.0
+            process.memory_bytes as f64 / system.en total_memory_bytes as f64 * 100.0
         })
-        .map(|value| format!("{value:.1}% of RAM"))
+        .map(|value| format!("{value:.1}% de RAM"))
         .unwrap_or_else(|| String::from("—"));
 
     let marker = if is_selected { "●" } else { "○" };
@@ -334,7 +341,7 @@ fn process_row<'a>(
             text(marker).size(10),
             column![
                 text(name).size(13),
-                text(format!("PID {} · {}", process.pid, process.status.as_deref().unwrap_or("Unknown"))).size(10),
+                text(format!("PID {} · {}", process.pid, process.status.as_deref().unwrap_or("Desconocido"))).size(10),
             ]
             .spacing(3)
             .width(Length::Fill),
@@ -368,51 +375,51 @@ fn details_view(
             let executable = process
                 .executable_path
                 .clone()
-                .unwrap_or_else(|| String::from("Unavailable"));
+                .unwrap_or_else(|| String::from("No disponible"));
             let command = process
                 .command_line
                 .clone()
-                .unwrap_or_else(|| String::from("Unavailable"));
+                .unwrap_or_else(|| String::from("No disponible"));
             let parent = process
                 .parent_pid
                 .map(|pid| pid.to_string())
-                .unwrap_or_else(|| String::from("Unavailable"));
+                .unwrap_or_else(|| String::from("No disponible"));
             let started = process
                 .start_time_seconds
                 .map(|seconds| format!("{seconds} (Unix timestamp)"))
-                .unwrap_or_else(|| String::from("Unavailable"));
+                .unwrap_or_else(|| String::from("No disponible"));
             let memory_percent = snapshot
-                .filter(|system| system.total_memory_bytes > 0)
+                .filter(|system| system.en total_memory_bytes > 0)
                 .map(|system| {
                     format!(
                         "{:.2}%",
-                        process.memory_bytes as f64 / system.total_memory_bytes as f64 * 100.0
+                        process.memory_bytes as f64 / system.en total_memory_bytes as f64 * 100.0
                     )
                 })
-                .unwrap_or_else(|| String::from("Unavailable"));
+                .unwrap_or_else(|| String::from("No disponible"));
 
             column![
-                text("PROCESS INSPECTOR").size(11),
+                text("DETALLES DEL PROCESO").size(11),
                 text(process.name.clone()).size(20),
                 text(format!("Process ID · {}", process.pid)).size(11),
-                detail_group("RESOURCE USAGE"),
-                detail_line("CPU usage", format_percent(process.cpu_usage_percent)),
-                detail_line("Memory", format_bytes(process.memory_bytes)),
-                detail_line("Share of RAM", memory_percent),
-                detail_group("PROCESS INFORMATION"),
-                detail_line("Status", process.status.clone().unwrap_or_else(|| "Unknown".into())),
-                detail_line("Parent PID", parent),
-                detail_line("Started", started),
-                detail_group("EXECUTION"),
-                detail_line("Executable", executable),
-                detail_line("Command line", command),
+                detail_group("USO DE RECURSOS"),
+                detail_line("Uso de CPU", format_percent(process.cpu_usage_percent)),
+                detail_line("Memoria", format_bytes(process.memory_bytes)),
+                detail_line("Share de RAM", memory_percent),
+                detail_group("INFORMACIÓN DEL PROCESO"),
+                detail_line("Estado", process.status.clone().unwrap_or_else(|| "Desconocido".into())),
+                detail_line("PID del proceso padre", parent),
+                detail_line("Inicio", started),
+                detail_group("EJECUCIÓN"),
+                detail_line("Ejecutable", executable),
+                detail_line("Línea de comandos", command),
             ]
             .spacing(11)
         }
         None => column![
-            text("PROCESS INSPECTOR").size(11),
-            text("No process selected").size(18),
-            text("Select a process in the list to inspect its resource usage and available metadata.").size(12),
+            text("DETALLES DEL PROCESO").size(11),
+            text("Ningún proceso seleccionado").size(18),
+            text("Selecciona un proceso de la lista para consultar su uso de recursos y los metadatos disponibles.").size(12),
         ]
         .spacing(12),
     };
