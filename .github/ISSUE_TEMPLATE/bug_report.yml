@@ -1,42 +1,48 @@
-name: Bug report / Reporte de error
-description: Report a reproducible problem / Reporta un problema reproducible
+name: Reporte de error / Bug report
+description: Reporta un problema reproducible / Report a reproducible issue
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "English / Español: Check for duplicates first. Do not include secrets or personal information. / Revisa primero si ya existe un reporte. No incluyas secretos ni información personal."
+      value: "Antes de enviar, busca reportes similares. No incluyas contraseñas, tokens ni datos personales. / Before submitting, search for similar reports. Do not include passwords, tokens, or personal data."
   - type: textarea
     id: summary
     attributes:
-      label: Description / Descripción
-      description: What happened? / ¿Qué ocurrió?
+      label: Descripción / Description
+      description: ¿Qué ocurrió? / What happened?
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce / Pasos para reproducir
+      label: Pasos para reproducir / Steps to reproduce
       placeholder: "1. ...\n2. ..."
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior / Comportamiento esperado
+      label: Resultado esperado / Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado obtenido / Actual result
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: Environment / Entorno
-      description: OS, version or commit, hardware if relevant. / Sistema operativo, versión o commit y hardware si es relevante.
+      label: Entorno / Environment
+      description: Sistema operativo, versión o commit y hardware relevante. / OS, version or commit, and relevant hardware.
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs or screenshots / Registros o capturas
-      description: Remove private information. / Elimina la información privada.
+      label: Registros y capturas / Logs and screenshots
+      description: Elimina datos privados antes de compartirlos. / Remove private information before sharing.
     validations:
       required: false
