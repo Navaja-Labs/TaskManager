@@ -1,25 +1,32 @@
-name: Feature request / Solicitud de función
-description: Suggest a focused improvement / Sugiere una mejora concreta
+name: Propuesta de función / Feature request
+description: Propón una mejora concreta / Suggest a focused improvement
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Problem or use case / Problema o caso de uso
-      description: What are you trying to accomplish? / ¿Qué intentas conseguir?
+      label: Problema o necesidad / Problem or need
+      description: ¿Qué intentas resolver? / What are you trying to solve?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed solution / Solución propuesta
-      description: Describe the behavior you would like. / Describe el comportamiento que deseas.
+      label: Solución propuesta / Proposed solution
+      description: Describe el comportamiento que esperas. / Describe the behavior you expect.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives considered / Alternativas consideradas
+      label: Alternativas consideradas / Alternatives considered
+    validations:
+      required: false
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto y consideraciones / Impact and considerations
+      description: ¿Afecta rendimiento, accesibilidad o compatibilidad? / Does it affect performance, accessibility, or compatibility?
     validations:
       required: false
