@@ -57,6 +57,7 @@ jobs:
           mkdir -p dist/linux/navaja-task-manager
           install -Dm755 "$BIN" dist/linux/navaja-task-manager/navaja-task-manager
           install -Dm644 packaging/linux/navaja-task-manager.desktop dist/linux/navaja-task-manager/share/applications/navaja-task-manager.desktop
+          install -Dm644 assets/navaja-mark.svg dist/linux/navaja-task-manager/share/icons/hicolor/scalable/apps/navaja-task-manager.svg
           tar -czf "$GITHUB_WORKSPACE/dist/navaja-task-manager-linux-x86_64.tar.gz" -C dist/linux navaja-task-manager
 
           VERSION="${GITHUB_REF_NAME#v}"
@@ -64,6 +65,7 @@ jobs:
           PKG="dist/deb-root"
           install -Dm755 "$BIN" "$PKG/usr/bin/navaja-task-manager"
           install -Dm644 packaging/linux/navaja-task-manager.desktop "$PKG/usr/share/applications/navaja-task-manager.desktop"
+          install -Dm644 assets/navaja-mark.svg "$PKG/usr/share/icons/hicolor/scalable/apps/navaja-task-manager.svg"
           install -d "$PKG/DEBIAN"
           cat > "$PKG/DEBIAN/control" <<EOF
           Package: navaja-task-manager
