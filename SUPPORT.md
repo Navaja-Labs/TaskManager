@@ -1,23 +1,33 @@
-# Support / Soporte
+# Soporte
 
-## English
-Task Manager is in the planning stage. Features, installation instructions, and platform support may change during implementation.
+Navaja Task Manager está en fase de planificación. Las funciones, instrucciones de instalación y plataformas compatibles se definirán conforme avance el desarrollo.
 
-- **Bugs:** use the bug report issue template.
-- **Feature ideas:** use the feature request template.
-- **Questions:** use GitHub Discussions if enabled.
-- **Security:** follow [SECURITY.md](SECURITY.md); do not report vulnerabilities publicly.
+## ¿Dónde pedir ayuda?
+- **Errores:** abre un issue con la plantilla de reporte de errores.
+- **Nuevas funciones:** utiliza la plantilla de solicitud de funciones.
+- **Preguntas generales:** usa GitHub Discussions si está habilitado.
+- **Seguridad:** sigue la [política de seguridad](SECURITY.md). No publiques vulnerabilidades en espacios públicos.
 
-For technical questions, include your OS, relevant version or commit, steps attempted, and expected result. Remove private information and secrets from logs.
+## Información útil
+Cuando exista una versión ejecutable, incluye sistema operativo y versión, versión de la aplicación o hash del commit, pasos realizados, resultado esperado y obtenido, y mensajes de error relevantes.
+
+Antes de compartir registros o capturas, elimina nombres de usuario, rutas privadas, tokens y otros datos personales.
+
+## Estado actual
+Como todavía no existe una aplicación ejecutable, por ahora las consultas deben centrarse en la documentación, propuestas de diseño y desarrollo futuro.
 
 ---
 
-## Español
-Task Manager está en etapa de planificación. Las funciones, instrucciones de instalación y plataformas compatibles pueden cambiar durante la implementación.
+# Support
 
-- **Errores:** utiliza la plantilla de reporte de errores.
-- **Ideas:** utiliza la plantilla de solicitud de funciones.
-- **Preguntas:** utiliza GitHub Discussions si está habilitado.
-- **Seguridad:** sigue [SECURITY.md](SECURITY.md); no reportes vulnerabilidades públicamente.
+Navaja Task Manager is still in its planning phase. Features, installation instructions, and supported platforms will be defined as development progresses.
 
-En consultas técnicas, incluye tu sistema operativo, versión o commit, pasos que intentaste y resultado esperado. Elimina información privada y secretos de los registros.
+## Where to get help
+- **Bugs:** open an issue using the bug report template.
+- **Feature ideas:** use the feature request template.
+- **General questions:** use GitHub Discussions if enabled.
+- **Security:** follow the [Security Policy](SECURITY.md). Do not publish vulnerabilities publicly.
+
+Once executable builds exist, include the OS and version, application version or commit hash, steps taken, expected and actual results, and relevant errors. Remove usernames, private paths, tokens, and personal data from logs and screenshots.
+
+Since no executable application exists yet, current questions should focus on documentation, design proposals, and future development.
