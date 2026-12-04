@@ -1,0 +1,17 @@
+[package]
+name = "navaja-task-manager"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "A lightweight, cross-platform desktop task manager."
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+sysinfo = "0.33"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
