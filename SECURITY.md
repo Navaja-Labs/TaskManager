@@ -1,21 +1,48 @@
-# Security Policy / Política de seguridad
+# Política de seguridad
 
-## English
-### Supported versions
-The project is in its documentation and design phase. No releases are available yet. Supported versions will be listed here once releases begin.
+## Estado del proyecto
 
-### Reporting a vulnerability
-Do not publish exploitable details in a public issue. Use GitHub's **Report a vulnerability** option if private reporting is enabled. Otherwise, contact maintainers through the official Navaja-Labs organization profile and request a private channel.
+Navaja Task Manager está en fase de planificación y documentación. Todavía no hay versiones publicadas ni una aplicación ejecutable. Esta política se actualizará cuando exista software distribuido.
 
-Include the potential impact, affected commit/version, safe reproduction steps, and possible mitigation. Allow reasonable time for investigation and coordinated fixes. Never include passwords, tokens, personal information, or data from systems you are not authorized to test.
+## Reportar una vulnerabilidad
+
+**No publiques vulnerabilidades explotables en issues, discusiones o pull requests públicos.**
+
+Si GitHub tiene habilitada la opción **Report a vulnerability** en la pestaña Security del repositorio, utilízala para enviar un reporte privado. Si no está disponible, contacta a los mantenedores mediante el perfil oficial de Navaja-Labs y solicita un canal privado.
+
+Incluye, siempre que sea posible:
+- Descripción del problema y su impacto potencial.
+- Versión, etiqueta o commit afectado.
+- Pasos de reproducción seguros y acotados.
+- Evidencia técnica que no exponga información de terceros.
+- Posible mitigación.
+
+## Tratamiento de reportes
+
+Los mantenedores revisarán el reporte, evaluarán el impacto y coordinarán una solución antes de divulgar públicamente los detalles. Se procurará mantener informada a la persona que reportó el problema. No se garantiza un plazo de respuesta mientras no exista un equipo formal de seguridad.
+
+## Uso responsable
+
+Realiza pruebas únicamente en sistemas y datos propios o para los que tengas autorización. No incluyas contraseñas, tokens, datos personales ni información privada en los reportes.
 
 ---
 
-## Español
-### Versiones compatibles
-El proyecto está en fase de documentación y diseño. Todavía no hay versiones publicadas. Las versiones compatibles se indicarán cuando comiencen los lanzamientos.
+# Security Policy
 
-### Reportar una vulnerabilidad
-No publiques detalles explotables en un issue público. Usa la opción **Report a vulnerability** de GitHub si está habilitada. De lo contrario, contacta a los mantenedores mediante el perfil oficial de Navaja-Labs y solicita un canal privado.
+Navaja Task Manager is in its planning and documentation phase. There are no releases or executable builds yet; this policy will be updated when distributed software becomes available.
 
-Incluye el impacto potencial, commit o versión afectados, pasos seguros para reproducir el problema y una posible mitigación. Permite un tiempo razonable para investigar y coordinar soluciones. Nunca incluyas contraseñas, tokens, información personal ni datos de sistemas que no tengas autorización para probar.
+## Reporting a vulnerability
+
+**Do not publish exploitable vulnerabilities in public issues, discussions, or pull requests.**
+
+If GitHub's **Report a vulnerability** option is enabled in the repository's Security tab, use it for a private report. Otherwise, contact maintainers through the official Navaja-Labs organization profile and request a private channel.
+
+Where possible, include the issue and potential impact, affected version/tag/commit, safe reproduction steps, evidence that does not expose third-party information, and a possible mitigation.
+
+## Report handling
+
+Maintainers will assess the report and coordinate a fix before publicly disclosing details. The reporter will be kept informed where possible. No response-time guarantee is made while there is no formal security team.
+
+## Responsible testing
+
+Only test systems and data you own or are authorized to assess. Do not include passwords, tokens, personal data, or private information in reports.
