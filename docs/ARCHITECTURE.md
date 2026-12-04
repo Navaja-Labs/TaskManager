@@ -1,11 +1,13 @@
 # Arquitectura
 
-> **Estado:** diseño propuesto. Este documento describe la organización prevista; no representa código implementado.
+> **Estado:** núcleo inicial implementado; interfaz y varias capas siguen pendientes.
 
 ## Objetivo
+
 Separar la interfaz gráfica, la lógica de aplicación y la comunicación con el sistema operativo. Así será posible probar la lógica sin depender de la interfaz y facilitar la portabilidad futura.
 
-## Diseño general
+## Arquitectura objetivo
+
 ```text
 ┌─────────────────────────────────────┐
 │             Interfaz                │
@@ -29,100 +31,70 @@ Separar la interfaz gráfica, la lógica de aplicación y la comunicación con e
 └─────────────────────────────────────┘
 ```
 
-## Responsabilidades
+## Implementación actual
 
-### Interfaz gráfica
-- Presentar procesos y datos disponibles.
-- Permitir buscar, ordenar, seleccionar y solicitar acciones.
-- Mostrar estados de carga, ausencia de datos y errores.
-- No ejecutar directamente operaciones del sistema.
-- Evitar redibujados y animaciones innecesarios.
+La primera entrega contiene un núcleo Rust independiente de cualquier toolkit gráfico:
 
-### Capa de aplicación
-- Mantener el estado de la vista y la selección.
-- Aplicar filtros y ordenamiento.
-- Coordinar actualizaciones sin bloquear la interfaz.
-- Comprobar que una acción siga correspondiendo al proceso seleccionado.
-- Traducir errores técnicos a mensajes comprensibles.
+- `ProcessInfo`: modelo normalizado con PID, nombre, CPU, memoria y estado.
+- `ProcessManager`: conserva una instancia de `sysinfo::System` para refrescar las métricas.
+- `filter_processes`: búsqueda por nombre o PID.
+- `sort_processes`: ordenamiento por nombre, PID, CPU o memoria.
+- `main.rs`: listado temporal por terminal para inspección manual.
 
-### Capa de información del sistema
-- Consultar procesos y métricas disponibles.
-- Normalizar datos en modelos independientes de la plataforma.
-- Gestionar permisos insuficientes y procesos que desaparezcan.
-- Separar consultas de acciones que modifican procesos.
-- Proporcionar adaptadores específicos por sistema operativo.
+## Modelo de proceso
 
-## Modelo conceptual de proceso
+| Campo | Representación | Significado |
+|---|---|---|
+| PID | `u32` | Identificador del proceso |
+| Nombre | `String` | Nombre visible normalizado |
+| CPU | `Option<f32>` | Porcentaje informado por sysinfo |
+| Memoria | `u64` | Bytes informados por sysinfo |
+| Estado | `Option<String>` | Estado disponible convertido a texto |
 
-| Campo | Descripción |
-|---|---|
-| PID | Identificador del proceso |
-| Nombre | Nombre visible |
-| CPU | Métrica de uso disponible |
-| Memoria | Memoria atribuida según la métrica disponible |
-| Estado | Estado del proceso, si está disponible |
-| Usuario | Propietario, si está disponible y permitido |
+Los valores de CPU dependen de las mediciones y del intervalo entre actualizaciones. La memoria representa la métrica que expone la biblioteca y el sistema; no debe confundirse automáticamente con memoria privada o memoria residente equivalente entre plataformas.
 
-Los campos opcionales deben representar explícitamente los datos no disponibles. Las métricas deberán documentar unidades, significado y limitaciones por plataforma.
+## Actualización
 
-## Actualización de información
-La frecuencia será configurable y conservadora. Se evitará crear un hilo por proceso, consultar en cada fotograma, ejecutar actualizaciones simultáneas innecesarias o bloquear la interfaz durante consultas al sistema. La estrategia definitiva se elegirá después de medir el coste real.
+El llamador controla cuándo se refrescan los procesos. No debe invocarse el muestreo en cada fotograma de la interfaz. La futura capa de aplicación deberá coordinar una frecuencia conservadora, evitar consultas simultáneas y mantener la interfaz receptiva.
 
 ## Seguridad y permisos
-La consulta básica no debe requerir privilegios elevados globales. Las acciones de finalización estarán separadas de la lectura de procesos, requerirán una solicitud explícita y comunicarán los errores. Nunca se finalizarán procesos automáticamente.
+
+La implementación actual solo consulta procesos; no incluye operaciones de finalización. Cuando se agreguen, deberán estar separadas de la lectura, requerir una solicitud explícita y confirmación, respetar permisos y comunicar errores. Nunca se finalizarán procesos automáticamente.
 
 ## Portabilidad
-Linux será la primera plataforma objetivo. El núcleo utilizará modelos independientes del sistema operativo y las operaciones específicas se implementarán mediante adaptadores. Windows y macOS solo se declararán compatibles cuando existan implementaciones y pruebas reales.
 
-## Tecnologías en evaluación
-Rust es el lenguaje previsto. Iced es candidato para la interfaz y sysinfo está en evaluación para consultar procesos. Antes de adoptar dependencias se revisarán licencia, mantenimiento, compatibilidad, API y coste en compilación y ejecución.
+sysinfo proporciona una abstracción multiplataforma para recopilar información, pero la presencia de esa dependencia no demuestra que la aplicación completa esté validada en todos los sistemas. Linux será la primera plataforma de prueba. Windows y macOS necesitarán pruebas específicas.
+
+## Interfaz gráfica
+
+Iced continúa como candidato, pero no se ha incorporado ni elegido definitivamente. La interfaz deberá consumir los modelos y operaciones del núcleo sin realizar consultas directas al sistema desde los componentes visuales.
 
 ---
 
 # Architecture
 
-> **Status:** proposed design. This document describes the intended structure, not implemented code.
+> **Status:** initial core implemented; the UI and several layers remain pending.
 
 ## Goal
-Separate the graphical interface, application logic, and operating-system integration. This allows core logic to be tested independently and supports future portability.
 
-## High-level design
-```text
-┌─────────────────────────────────────┐
-│             User interface          │
-│ List · search · controls            │
-└──────────────────┬──────────────────┘
-                   │ events and state
-┌──────────────────▼──────────────────┐
-│          Application layer          │
-│ Selection · filters · sorting       │
-│ Refresh coordination                │
-└──────────────────┬──────────────────┘
-                   │ models and interfaces
-┌──────────────────▼──────────────────┐
-│        OS information layer         │
-│ Processes · metrics · permissions   │
-│ Platform adapters                   │
-└──────────────────┬──────────────────┘
-                   │
-┌──────────────────▼──────────────────┐
-│          Operating system           │
-└─────────────────────────────────────┘
-```
+Separate the graphical interface, application logic, and operating-system integration so core behavior can be tested without a GUI and future portability remains practical.
 
-The UI presents process data and requests actions but does not call system operations directly. The application layer owns view state, selection, filtering, sorting, refresh coordination, and user-friendly error translation. The system layer retrieves process data, normalizes platform-specific values, handles permission restrictions and disappearing processes, and isolates platform-specific operations.
+## Target architecture
 
-## Conceptual process model
-PID, name, available CPU and memory metrics, optional process state, and owner information may be represented. Unavailable fields must be explicit. Metric units, meaning, and platform limitations must be documented.
+The intended design has three main layers: a UI for presentation and user input, an application layer for view state and coordination, and a system-information layer for process inspection and platform-specific operations.
 
-## Refresh strategy
-Refresh frequency should be configurable and conservative. Avoid one thread per process, polling every UI frame, unnecessary concurrent refreshes, and blocking the UI during system queries. Choose the final strategy after measuring query cost.
+## Current implementation
 
-## Security and permissions
-Basic inspection should not require global elevated privileges. Termination actions must be separate from process listing, explicitly requested, and report errors. Processes must never be terminated automatically.
+The initial Rust core is independent from any GUI toolkit. It includes a normalized `ProcessInfo` model, a persistent `sysinfo::System` sampler in `ProcessManager`, search by process name or PID, sorting by name/PID/CPU/memory, and a temporary terminal listing.
 
-## Portability
-Linux is the first target. Core models should remain platform-independent, while platform-specific operations live behind adapters. Windows and macOS will only be supported after real implementations and tests exist.
+## Process model and metrics
 
-## Technologies under evaluation
-Rust is planned. Iced is a GUI candidate and sysinfo is being evaluated for process access. Review dependency licenses, maintenance, compatibility, API, and build/runtime cost before adoption.
+PID is represented as `u32`, the process name as `String`, CPU as an optional percentage, memory as bytes, and status as optional text. CPU values depend on sampling and refresh intervals. Memory is the metric exposed by the library and operating system; it must not be assumed to mean the same thing as private or resident memory on every platform.
+
+## Refresh and safety
+
+The caller controls refresh timing; the sampler must not run on every UI frame. The current implementation only inspects processes and does not terminate them. Any future process-management operation must require explicit user intent and confirmation.
+
+## Portability and UI
+
+Linux is the first testing target. Windows and macOS require platform-specific validation. Iced remains a candidate GUI toolkit and has not been adopted.
